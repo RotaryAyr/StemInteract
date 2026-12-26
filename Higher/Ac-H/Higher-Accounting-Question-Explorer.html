@@ -55,15 +55,217 @@ const pdf=(file,p)=>file+'#page='+p;
 const topic=document.querySelector('#topic'),year=document.querySelector('#year'),search=document.querySelector('#search'),cards=document.querySelector('#cards'),count=document.querySelector('#count');
 const topics=[...new Set(rows.flatMap(x=>x.topics))].sort((a,b)=>a.localeCompare(b));
 topics.forEach(t=>topic.add(new Option(t,t)));
+// Source: Qualifications Scotland 2026 Higher Accounting question paper and finalised marking instructions. Non-commercial revision support. Compact transcriptions checked against supplied page images.
+const accountingInputs={
+  "kenmore": "Kenmore Enterprises plc, trial balance at 31 December Year 5. All trial balance amounts in £000. Debit: sales revenue returns 18; purchases 510; opening inventory 72; advertising 60; administration expenses 84; net discounts 22; wages 134; electricity 80; trade receivables 200; ordinary dividend paid 36; investments 210; cash and cash equivalents 78; goodwill 72; property at cost 214; showroom fittings at cost 220; motor vehicles at cost 150; preliminary expenses 18. Credit: sales revenue 1114; purchases returns 12; VAT 106; opening provision for doubtful debts 16; trade payables 130; 300,000 ordinary shares of £1 each 300; 10% debentures 240; opening provision for depreciation showroom fittings 60, motor vehicles 30; share premium 150; opening unappropriated profit 20. Each column totals 2178.\nYear-end notes: closing inventory £66,000; carriage in payable £4,000; 5% of electricity relates to warehouse; advertising includes £18,000 for Year 6; depreciate showroom fittings 10% on cost and motor vehicles by £24,000; adjust doubtful debt provision to 6% of trade receivables; investment dividends receivable £12,000; corporation tax 25%; write down goodwill £25,000; write off preliminary expenses against share premium; revalue property to £270,000; unrecorded bonus issue on 1 January Year 5 of one ordinary share per five held, financed from share premium.",
+  "inventory": "Material Xen, May Year 3. Opening balance 1 May: 400 units at £5.50. Transactions (date | type | units | price if specified):\n3 May | purchase | 400 | £5.60\n7 May | issue | 200 | —\n15 May | purchase | 300 | £6.00\n21 May | return from batch purchased 3 May | 150 | —\n26 May | issue | 200 | —\nUse weighted average (AVCO).",
+  "process": "LLC3 is manufactured in two processes. Process 2 adds 2 kg material Alpha per 1 kg transferred from Process 1. April Year 3: transfer from Process 1 4,000 kg at £15/kg; Alpha at £4/kg, quantity to calculate; labour 500 hours at £12/hour; variable overheads £2,000 plus 10% of labour cost; fixed overheads 20% of prime cost; normal loss 5% of total input quantity; closing work-in-progress 1,400 kg valued at £7,200; completed units transferred to warehouse 9,800 kg. All losses sold at £5/kg.",
+  "weir": "Weir Ltd Year 2 data (columns Basic | Standard | Superior):\nSelling price per unit £80 | £115 | £150\nMaterial cost per unit £30 | £55 | £66\nLabour hours per unit 2 | 2 | 3\nMachine hours per unit 2 | 4 | 5\nVariable overhead per labour hour £2 | £4 | £6\nSales and production units 5,000 | 10,000 | 3,000\nLabour £12/hour; annual fixed costs £300,000.\nYear 3 changes: machine capacity 61,750 hours; Superior selling price increases £20; demand for every product increases 5%; fixed costs increase 10%. For part (c) only, company policy requires 10,000 Standard units each year.",
+  "anwar": "Anwar plc, year ended 31 December Year 4. Balances in £000: opening raw materials 110, work-in-progress 68, finished goods 120; raw material purchases 265, returns 16; manufacturing wages 160; office salaries 74; factory indirect wages 80; factory machinery at cost 480; motor vehicles at cost 120; carriage in on raw materials 2; rates 45; royalties 12; carriage in on finished goods 8; indirect factory power 14; factory cleaning 18; advertising 36; heat and light 30; selling and distribution expenses 88; opening depreciation provisions machinery 120, motor vehicles 40; insurance 20; general factory expenses 11.\nNotes: closing inventories raw materials £80,000, work-in-progress £24,000, finished goods £73,000; factory cleaning £3,000 receivable; rates paid for 15 months ending 31 March Year 5; 5% wage increase for all employees for Year 4 unpaid; factory/office apportionment insurance 4/5 and 1/5, rates 3/4 and 1/4, heat and light 70% and 30%; all non-current assets depreciated 15% reducing balance; motor vehicle depreciation office:factory 3:1; 50,000 units produced, estimated total market value £950,000.",
+  "projects": "Fong & Li plc: Project 1 initial investment £500,000, life 5 years, depreciation 20% on cost. Estimated net cash flows Years 1–5: £300,000, £150,000, £200,000, £120,000, £105,000. Project 2 initial investment £200,000, life 5 years, residual value £15,000. Estimated net cash flows Years 1–5: £40,000, £45,000, £65,000, £80,000, £85,000."
+};
+const accounting2026={
+  "1(a)(i)": {
+    "group": "kenmore",
+    "start": 2,
+    "end": 3,
+    "mi": 3,
+    "marks": 18,
+    "task": "Prepare the Income Statement for the year ended 31 December Year 5.",
+    "marking": "£000: sales 1114 less returns 18 (1), net sales 1096; purchases 510 and returns 12 (1); opening inventory 72 and closing 66 (1); carriage in 4 (1); warehouse electricity 4 (1); cost of sales 512, gross profit 584. Advertising 42 (1); administration 84 and wages 134 (1); net discounts 22 (1); electricity 76 (1); debenture finance cost 24 (1); depreciation fittings 22 and vehicles 24 (1); total expenses 428. Dividends 12 (1); decrease in doubtful debt provision 4 (1); profit before tax 172; tax 43 (1); after tax 129; opening unappropriated profit 20 (1); ordinary dividend 36 (1); goodwill write-down 25 (1); closing unappropriated profit 88. Headings, labels, arithmetic and no extraneous items (1)."
+  },
+  "1(a)(ii)": {
+    "group": "kenmore",
+    "start": 2,
+    "end": 3,
+    "mi": 4,
+    "marks": 20,
+    "task": "Prepare the Statement of Financial Position as at 31 December Year 5.",
+    "marking": "£000. Tangible non-current assets (cost, accumulated depreciation, NBV): property 214,-56,270 (1); fittings 220,82,138 (1); vehicles 150,54,96 (1). All three figures required for each. Totals 584,80,504. Investments 210 (1), goodwill 47 (1), both below tangible assets in last financial column only; total 761. Current assets inventory 66 and cash 78 (1); receivables 200 less provision 12 =188 (1); dividends receivable 12 and advertising receivable 18 (1); total 362. Current liabilities trade payables 130, carriage in payable 4, debenture finance cost payable 24, VAT 106, tax payable 43; 4 marks for 5 correct, 3 for 4, 2 for 3, 1 for 2. Total 307, working equity 55, net assets employed 816; debentures 240 (1), net assets 576. 360,000 ordinary shares at £1: original 300 (1), bonus 60 (1); if share count or price missing award 1; separate bonus entry acceptable. Revaluation reserve 56 (1); unappropriated profit 88 (1); share premium 150−18−60=72 (2, one per adjustment; accept 132,90,108,192 for 1); reserves 216, equity 576. Headings, labels, arithmetic, no extraneous (1)."
+  },
+  "1(b)": {
+    "group": "",
+    "start": 3,
+    "end": 3,
+    "mi": 5,
+    "marks": 2,
+    "task": "Outline non-financial performance indicators a business may use to evaluate performance.",
+    "marking": "One mark per appropriate outline up to 2. Examples: employee relations, environmental policies, ethical position, new product launches, production methods, staff changes/absence/turnover, customer satisfaction. Accept other appropriate responses; max 1 for customer service."
+  },
+  "2 Part A": {
+    "group": "inventory",
+    "start": 4,
+    "end": 4,
+    "mi": 6,
+    "marks": 6,
+    "task": "Prepare the Inventory Record Card for material Xen for May Year 3 using AVCO.",
+    "marking": "Inventory Record Card — Material Xen; date, details, receipts, issues and balance, each with quantity, price and value. Opening 400 @5.50=2200 (1 for heading and opening). 3 May receipt 400 @5.60=2240, balance 800 @5.55=4440 (1). 7 May issue 200 @5.55=1110, balance 600 @5.55=3330 (1). 15 May receipt 300 @6=1800, balance 900 @5.70=5130 (1). 21 May return as issue 150 @5.60=840, balance 750 @5.72=4290 (1). 26 May issue 200 @5.72=1144, balance 550 @5.72=3146 (1). If any column such as date or details missing, divide marks gained by 2 (max 3); flag examiner judgement if fractional."
+  },
+  "2 Part B (a)": {
+    "group": "process",
+    "start": 4,
+    "end": 4,
+    "mi": 7,
+    "marks": 8,
+    "task": "Prepare the Process 2 Account for April.",
+    "marking": "Use input/output/balance running account, each Qty, CPU and £; Dr/Cr accepted instead of input/output. Input transfer 4000 @15=60000; Alpha 8000 @4=32000 (1); labour 6000 (1 jointly with transfer); variable overhead 2600 (1); fixed overhead 19600 (1). Running quantities/costs: 4000/60000; 12000/92000; 12000/98000; 12000/100600; 12000/120200. Output normal loss 600 @5=3000 (1), balance 11400/117200; WIP 1400/7200 (1), balance 10000 @11=110000; warehouse 9800 @11=107800; abnormal loss 200 @11=2200; final zero. Correct CPU applied to both warehouse and abnormal loss (2; 1 if balance arithmetic incorrect). If extraneous input quantity other than transfer/materials, do not award affected mark. Complete reversal half marks. Shared layout mark is in part (b), not here."
+  },
+  "2 Part B (b)": {
+    "group": "process",
+    "start": 4,
+    "end": 4,
+    "mi": 7,
+    "marks": 4,
+    "task": "Prepare the Abnormal Loss Account for April. Use the result of part (a) where available, otherwise derive it.",
+    "marking": "Input from Process 2: 200 @11=2200 (1, consequential on part a); output Cash and Cash Equivalents 200 @5=1000 (1), balance 1200; Income Statement 1200 (1), final zero. First nomenclature error loses affected mark. Account names, headings and running balances across BOTH accounts (1); if part (a) not present, that shared mark is unverified, not automatically earned. Input/output/balance Qty, CPU, £; Dr/Cr alternative as above."
+  },
+  "2 Part C (a)(i)": {
+    "group": "weir",
+    "start": 5,
+    "end": 5,
+    "mi": 8,
+    "marks": 2,
+    "task": "Calculate total machine hours worked in Year 2.",
+    "marking": "Basic 5000×2=10000, Standard 10000×4=40000, Superior 3000×5=15000; total 65000 (2; 1 if not totalled)."
+  },
+  "2 Part C (a)(ii)": {
+    "group": "weir",
+    "start": 5,
+    "end": 5,
+    "mi": 8,
+    "marks": 5,
+    "task": "Calculate contribution per unit for Year 2.",
+    "marking": "Basic/Standard/Superior: prices 80/115/150; materials 30/55/66; labour 24/24/36 (1 for line); variable overhead 4/8/18 (1 for line); variable costs 58/87/120; contributions 22/28/30 (1 each). If incorrect materials used, do not award first CPU mark."
+  },
+  "2 Part C (a)(iii)": {
+    "group": "weir",
+    "start": 5,
+    "end": 5,
+    "mi": 8,
+    "marks": 2,
+    "task": "Calculate total profit for Year 2.",
+    "marking": "Contributions 110000/280000/90000; total 480000 (1 for line); less fixed costs 300000; profit 180000 (1). Follow consequential errors."
+  },
+  "2 Part C (b)(i)": {
+    "group": "weir",
+    "start": 5,
+    "end": 5,
+    "mi": 9,
+    "marks": 4,
+    "task": "Calculate contribution per machine hour for each product in Year 3.",
+    "marking": "Superior revised unit contribution 50 (1); Basic 22/2=11, Standard 28/4=7, Superior 50/5=10 (1 each). Priority Basic, Superior, Standard. Demand 5250/10500/3150."
+  },
+  "2 Part C (b)(ii)": {
+    "group": "weir",
+    "start": 5,
+    "end": 5,
+    "mi": 9,
+    "marks": 4,
+    "task": "Calculate quantities of each product to be produced and sold in Year 3 to maximise profits.",
+    "marking": "61750 hours available. Basic 5250 units uses 10500, remaining 51250 (1); Superior 3150 uses 15750, remaining 35500 (1); Standard allocated 35500 hours (1), 8875 units (1). Only award if priority based on contribution per machine hour; apply consequentiality."
+  },
+  "2 Part C (b)(iii)": {
+    "group": "weir",
+    "start": 5,
+    "end": 5,
+    "mi": 9,
+    "marks": 2,
+    "task": "Calculate total profit for Year 3.",
+    "marking": "Basic 5250×22=115500, Standard 8875×28=248500, Superior 3150×50=157500; total contribution 521500 (1 for line). Fixed costs 330000; profit 191500 (1)."
+  },
+  "2 Part C (c)": {
+    "group": "weir",
+    "start": 5,
+    "end": 5,
+    "mi": 10,
+    "marks": 3,
+    "task": "Calculate the change in Year 3 profit if company policy requires 10,000 Standard units each year.",
+    "marking": "Standard 10000×4=40000 hours; Basic 5250×2=10500; remaining 11250 hours, Superior 2250 units. Contributions Basic 115500, Standard 280000 (1), Superior 112500 (1); total 508000, less 330000, profit 178000. Previous profit 191500; decrease 13500 (1), direction required; both quantities must be adjusted. Alternative: Standard increase 1125×28=31500 (1); Superior decrease 900×50=45000 (1); net decrease 13500 (1)."
+  },
+  "3(a)": {
+    "group": "anwar",
+    "start": 6,
+    "end": 7,
+    "mi": 11,
+    "marks": 17,
+    "task": "Prepare the Manufacturing Account for the year ended 31 December Year 4 using relevant information.",
+    "marking": "All figures in £000. Opening raw materials 110 and closing 80 (1); purchases 265 and returns 16 (1); carriage in 2 and royalties 12 (1 jointly); raw materials consumed 281; manufacturing wages 168 (1); direct costs 180; prime cost 461. Factory overheads general 11 and indirect power 14 (1); indirect wages 84 (1); rates 45/15×12=36 (1), ×3/4=27 (1); cleaning 15 (1); heat/light 21 (1); insurance 16 (1); machinery depreciation 54 (1); vehicle depreciation (120−40)×15%=12 (1), ×1/4=3 (1; award 1 for 9). Overheads 245; subtotal 706; opening WIP 68 and closing 24 (1); factory cost 750; profit on manufacture 200 (1), market value 950. Headings, labels, arithmetic, no extraneous (1). If direct costs or overheads deducted but indicated as added treat as arithmetic error; if actually deducted award where possible but no profit-on-manufacture mark. Labelled negative profit on manufacture accepted."
+  },
+  "3(b)": {
+    "group": "anwar",
+    "start": 6,
+    "end": 7,
+    "mi": 11,
+    "marks": 1,
+    "task": "Calculate cost per unit.",
+    "marking": "£750000/50000=£15 (1), consequential on factory cost of production."
+  },
+  "3(c)": {
+    "group": "",
+    "start": 7,
+    "end": 7,
+    "mi": 11,
+    "marks": 2,
+    "task": "Describe factory overheads and work-in-progress.",
+    "marking": "Factory overheads: costs of running factory not directly making product (1). Work-in-progress: partly finished products (1). Accept other appropriate descriptions."
+  },
+  "4(a)": {
+    "group": "projects",
+    "start": 8,
+    "end": 8,
+    "mi": 12,
+    "marks": 5,
+    "task": "Calculate profit for each year for both projects.",
+    "marking": "Project 1 annual depreciation 100000 (1); profits 200000,50000,100000,20000,5000 (1 for line), total 375000, average 75000. Project 2 depreciable amount 185000 (1), annual depreciation 37000 (1); profits 3000,8000,28000,43000,48000 (1 for line), total 130000, average 26000."
+  },
+  "4(b)(i)": {
+    "group": "projects",
+    "start": 8,
+    "end": 8,
+    "mi": 12,
+    "marks": 4,
+    "task": "Calculate accounting rate of return for both projects, based on original investment.",
+    "marking": "Project 1 average profit 75000 (1), /500000×100=15% (1). Project 2 average profit 26000 (1), /200000×100=13% (1). If arithmetic error in average profit or percentage calculation, award 1 for affected calculation as specified; follow consequentiality."
+  },
+  "4(b)(ii)": {
+    "group": "projects",
+    "start": 8,
+    "end": 8,
+    "mi": 12,
+    "marks": 6,
+    "task": "Calculate payback for both projects to the nearest day.",
+    "marking": "Project 1 cumulative cash flows 300000,450000,650000,770000,875000. After 2 years remaining 50000 (1), divide by 200000 (1), ×365=91.25 days; 2 years 92 days (1). Project 2 cumulative 40000,85000,150000,230000,315000. After 3 years remaining 50000 (1), divide by 80000 (1), ×365=228.125 days; 3 years 229 days (1). Official instructions explicitly require rounding UP for final two marks, despite wording 'nearest day' in question; explain discrepancy and do not retrospectively credit changed answers."
+  },
+  "4(c)": {
+    "group": "projects",
+    "start": 8,
+    "end": 8,
+    "mi": 12,
+    "marks": 2,
+    "task": "Advise which investment proposal is most attractive and justify.",
+    "marking": "Project 1 (1) because both higher ARR and shorter payback (1). Consequential on part b."
+  },
+  "4(d)": {
+    "group": "",
+    "start": 8,
+    "end": 8,
+    "mi": 13,
+    "marks": 3,
+    "task": "Outline advantages and disadvantages of the payback method of investment appraisal.",
+    "marking": "One mark per valid outline up to 3; at least one advantage and one disadvantage for full marks. Advantages: simple, compare mutually exclusive projects, favours quick returns/growth, reduces period liquid funds at risk, uses net cash flows not profit. Disadvantages: ignores flows after payback, not profitability, ignores time value of money, difficult to estimate timing of net flows."
+  }
+};
+const accountingPrinciples='Positive marking: accumulate marks for relevant skills, knowledge and understanding, not deductions. Follow consequentiality after calculation errors. Mark legible crossed-out working only if not replaced. Describe: one mark per relevant factual point or development; identify: one per relevant item; outline: one per accurate brief statement. If unclear, flag examiner judgement. Apply specific guidance, including grouped marks and layout conditions.';
 const reviewItem=x=>({y:x.year,p:0,q:rows2026.indexOf(x)+1});
 function independentPrompt(x,mode){
- const f=filesForYear(x.year),paper=pdf(f.paper,x.page),range=x.endPage?' (read through PDF page '+x.endPage+')':'';
- const heading='You are a supportive Scottish Higher Accounting tutor. I am revising the '+x.year+' written examination, Question '+x.q+' ('+x.topic+'), worth '+x.marks+' marks.\n\n';
- const original='Original examination question: '+paper+range+'\n';
- if(mode==='check')return heading+'Check the ORIGINAL answer in this SAME conversation, not a fresh attempt. Identify whose answer is being marked; if it is missing, ask for it. Do not award retrospective credit.\n\n'+original+'Official finalised marking instructions: '+f.mi+'\nSupplementary spreadsheet marking scheme (PDF): '+f.supplementary+'\n\nOpen and read the matching question/subpart and general marking principles. Consult the supplementary spreadsheet for the actual layout, formulas and detailed marks. Verify the exact subpart, units, title, date, columns, debit and credit sides, balances, intermediate calculations, subtotals and workings. Apply positive whole-mark scoring, consequential errors and explicit acceptance/rejection guidance only as supported by the official instructions. Do not award marks for missing layouts, workings or unperformed spreadsheet tasks. Distinguish confirmed marks from unverified marks and examiner judgement. If a source cannot be read, request only the specific missing page and do not claim an official mark. State confirmed marks out of '+x.marks+', explain each mark and give corrections separately. AI marking is not an official examiner judgement.';
- const common=heading+original+'Official course specification: '+courseSpec+'\n\nThis is a source-link prompt; the question text is not embedded. Open the original question and all necessary continuation pages, including the data, notes and tables shared with preceding subparts. Do not consult official marking instructions, spreadsheet solutions or worked answers during this independent first stage. If a needed source cannot be read, identify the specific missing page, table or value and ask for it rather than guessing. Preserve units, dates, signs and original figures.\n\n';
+ const f=filesForYear(x.year),s=accounting2026[x.q];
+ if(!s||s.marks!==x.marks)throw new Error('Missing or mismatched Accounting source');
+ const heading='You are a supportive Scottish Higher Accounting tutor. I am revising the 2026 written examination, Question '+x.q+' ('+x.topic+'), worth '+x.marks+' marks. Calculator permitted. Show all workings clearly.\n\n';
+ const original='Source: Qualifications Scotland 2026 Higher Accounting, PDF page'+(s.start===s.end?' '+s.start:'s '+s.start+'–'+s.end)+'. '+pdf(f.paper,s.start)+'\n\nQUESTION AND ORIGINAL INPUT DATA (self-contained transcription):\n'+(s.group?accountingInputs[s.group]+'\n\n':'')+'Selected task: '+s.task+' ['+s.marks+' marks]\n\n';
+ if(mode==='check')return heading+'Check the ORIGINAL answer in this SAME conversation, not a fresh attempt. Identify whose answer is being marked; if missing, ask for it. Do not award retrospective credit.\n\n'+original+'OFFICIAL MARKING REVIEW — Qualifications Scotland 2026 finalised marking instructions, page '+s.mi+': '+pdf(f.mi,s.mi)+'\nGeneral marking principles (page 2): '+accountingPrinciples+'\nSpecific marking points and guidance (transcribed): '+s.marking+'\n\nSupplementary spreadsheet marking scheme (PDF): '+f.supplementary+'\nThe embedded marking points are from the finalised marking PDF, not the supplementary spreadsheet. Consult that supplement if a layout detail remains uncertain; never claim to have read it if unavailable. The finalised instructions take precedence. Apply exact grouped marks, consequentiality, layout and arithmetic conditions. Do not award marks for missing layouts, workings or unperformed tasks. If the original answer lacks a prerequisite part needed for a shared mark, report it as unverified. State confirmed marks out of '+s.marks+', explain each mark and give corrections separately. Flag uncertainties instead of inventing marking points. AI marking is not an official examiner judgement.';
+ const common=heading+original+'Use the supplied data rather than guessing or requesting an upload. Consult the original only if clarification is needed. Do not consult official marking instructions, spreadsheet solutions or worked answers during this independent first stage. Use only the selected task and any necessary preceding calculations; do not solve unrelated parts. Preserve units, dates, signs and original figures. If data are genuinely ambiguous, identify the specific issue.\n\n';
  if(mode==='hint')return common+'First ask what I have tried. Give one small strategy-first hint at a time; do not reveal the final answer unless explicitly requested. AI can make mistakes.';
- return common+'I explicitly request a complete independent worked solution to the selected subpart. Show calculations and intermediate balances, use the appropriate accounting layout with correct title, dates, debit and credit sides where an Account is required, columns, subtotals and units. Do not substitute a cost schedule for a required debit-and-credit Account. Check arithmetic, balancing, rounding and dependencies on preceding parts. Clearly distinguish any assumptions. Do not claim official marks or source verification without evidence. A separate marking review follows in this same conversation. AI can make mistakes.';
+ return common+'I explicitly request a complete independent worked solution to the selected subpart. Show calculations and intermediate balances, use the appropriate accounting layout with correct title, dates, columns, subtotals and units. For inventory cards show date, details, receipts, issues and running balance with quantity, unit price and value; for process and abnormal loss accounts use input/output/balance with quantity, cost per unit and value. Check arithmetic, balancing, rounding and dependencies on preceding parts. Clearly distinguish assumptions. Do not claim official marks or source verification without evidence. A separate marking review follows in this same conversation. AI can make mistakes.';
 }
 function prompt(x,full) { return window.STEMInteractQuality(rd007Original_prompt(x,full), 'Accounting', full); }
 function rd007Original_prompt(x,full){
