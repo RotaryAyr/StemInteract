@@ -44,7 +44,7 @@ for(const item of questions){
     check(pack.check.includes(s.marking.principles),id+' written marking principles');
     check(!pack.hint.includes('haemocytometer: filled circles'),id+' no MCQ note leakage');
   }
-  if(item.y!==2026&&!(item.y===2025&&item.p===1))check(!pack.hint.includes('CHECKED ORIGINAL INPUT NOTES'),id+' no cross-year or cross-paper notes');
+  if(item.y!==2026&&item.y!==2025)check(!pack.hint.includes('CHECKED ORIGINAL INPUT NOTES'),id+' no cross-year or cross-paper notes');
   prompts+=3;
 }
 const q=(y,p,n)=>questions.find(x=>x.y===y&&x.p===p&&x.q===n);
@@ -52,6 +52,19 @@ for(const [n,needle] of [[7,'Crosses use the left axis'],[9,'(50,5.0), (60,5.0)'
 check(twoStage.pack(q(2026,2,11)).solution.includes('(10,24), (25,51)'),'2026 written graph data');
 check(twoStage.pack(q(2026,2,1)).solution.includes('DNA replication fork opens downward'),'2026 written notes');
 for(const [n,needle] of [[4,'Z lower'],[13,'Solid line = conformer'],[15,'solid series is 10'],[17,'selectable marker gene at lower right'],[19,'solvent front at 11.0 cm']])check(twoStage.pack(q(2025,1,n)).solution.includes(needle),'2025 MCQ visual note '+n);
+const written25={1:'DNA polymerase 0.4',2:'CCCACGGAGTTGAGTAG',3:'50–60, 74, 11570',4:'remaining groups split at 380',6:'dashed plateau below solid',7:'ADP + Pi → ATP',8:'164, 172, 180',9:'arsenic + ARB (0.80,0.32)',10:'(2020,7.8,480)',11:'(0.0,92), (0.2,85), (0.4,57), (0.6,42), (0.8,25), (1.0,25)',12:'590 and 520–620',14:'(2016,8.3)'};
+const writtenMarks25=[7,5,6,7,4,7,8,8,6,7,8,6,4,5,7];
+const writtenPages25=[[4],[5],[5,6],[7],[8],[9],[10],[10],[11],[12],[13],[14],[14],[15],[16,17]];
+for(let n=1;n<=15;n++){
+  const item=q(2025,2,n),pack=twoStage.pack(item),record=window.StemBiologySources['2025:2:'+n];
+  check(item.m===writtenMarks25[n-1],'2025 written verified mark total Q'+n);
+  check(JSON.stringify(record.marking.parts.map(p=>p.page))===JSON.stringify(writtenPages25[n-1]),'2025 written verified MI pages Q'+n);
+  for(const prompt of [pack.hint,pack.solution]){
+    check(prompt.includes('CHECKED ORIGINAL INPUT NOTES')===!!written25[n],'2025 written note scope Q'+n);
+    if(written25[n])check(prompt.includes(written25[n]),'2025 written checked visual Q'+n);
+  }
+  for(const page of writtenPages25[n-1])check(pack.check.includes('mi_NH_Biology_Paper-2_2025/page-'+page+'.png'),'2025 written marking image Q'+n);
+}
 for(const y of [2025,2026]){
   const fixture=q(y,1,1),record=window.StemBiologySources[y+':1:1'],saved=record.marking.text;
   record.marking.text='[PDF page 2]\n2. A 1';check(!hasReview(fixture),'reject mismatched key '+y);
