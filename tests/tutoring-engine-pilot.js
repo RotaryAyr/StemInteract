@@ -23,6 +23,14 @@ async function runPilot(html,scripts,path){
  const api=new Function('window','document','location','navigator','setTimeout','with(window){'+scripts.join('\n;\n')+'\n;\n'+inline+'\n;return {questions,render,year,paper,topic,search,grid,pack:typeof twoStage!=="undefined"?x=>hasReview(x)?twoStage.pack(x):null:reviewedPromptPack};}')(win,doc,loc,win.navigator,()=>{});
  api.year.value='all';api.render();assert(api.grid.children.length===api.questions.length,'all year cards');
  const reviewed=api.questions.filter(x=>api.pack(x));let clicks=0;const ids=new Set();
+ const totals={};for(const x of reviewed){const p=api.pack(x),key=x.y+':'+x.p;totals[key]=(totals[key]||0)+p.marks;
+ if(path.includes('/Bi-H/')&&x.y<2026)assert(!p.hint.includes('CHECKED ORIGINAL INPUT NOTES')&&!p.solution.includes('CHECKED ORIGINAL INPUT NOTES'),'2026 visual notes leaked into earlier year');
+ }
+ if(path.startsWith('Higher/')){
+  assert(reviewed.length===api.questions.length,'all five years reviewed');
+  const expected=path.includes('/Bi-H/')?[25,95]:[55,65];
+  for(let y=2022;y<=2026;y++)for(let p=1;p<=2;p++)assert(totals[y+':'+p]===expected[p-1],'paper marks '+y+':'+p);
+ }
  for(let i=0;i<api.questions.length;i++){
   const x=api.questions[i],c=api.grid.children[i],p=api.pack(x);
   if(!p){assert(!c.querySelector('.check-toggle'),'unexpected check button');continue}
@@ -40,7 +48,7 @@ async function runPilot(html,scripts,path){
  const target=reviewed[reviewed.length-1];loc.hash=win.StemReviewHandoff.id(target);
  assert(win.StemTutoringEngine.restore(api.questions,{year:api.year,paper:api.paper,topic:api.topic,search:api.search},x=>!!api.pack(x)),'restore');api.render();win.StemReviewHandoff.focus();assert(scrolled===loc.hash.slice(1),'return focus');
  loc.hash='review-2099-1-999';assert(!win.StemTutoringEngine.restore(api.questions,{year:api.year,paper:api.paper},x=>!!api.pack(x)),'invalid return');
- return {path,questions:api.questions.length,reviewed:reviewed.length,marks:reviewed.reduce((a,x)=>a+api.pack(x).marks,0),clicks,uniqueIds:ids.size,returnFocus:true};
+ return {path,totals,questions:api.questions.length,reviewed:reviewed.length,marks:reviewed.reduce((a,x)=>a+api.pack(x).marks,0),clicks,uniqueIds:ids.size,returnFocus:true};
 }
 
 if(typeof module!=='undefined')module.exports={runPilot};
