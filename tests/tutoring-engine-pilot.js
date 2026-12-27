@@ -44,3 +44,14 @@ async function runPilot(html,scripts,path){
 }
 
 if(typeof module!=='undefined')module.exports={runPilot};
+
+if(typeof require!=='undefined'&&require.main===module){
+ const fs=require('node:fs'),path=require('node:path');
+ const root=path.resolve(__dirname,'..');
+ const pilots=['AH/Maths-AH/Advanced-Higher-Mathematics-Question-Explorer.html','Higher/Maths-H/Higher-Mathematics-Question-Explorer.html','Higher/Bi-H/Higher-Biology-Question-Explorer.html'];
+ (async()=>{for(const p of pilots){
+  const html=fs.readFileSync(path.join(root,p),'utf8');
+  const scripts=[...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(m=>m[1]).filter(s=>!/jquery|browser\.min|breakpoints|util\.js|main\.js|https:/.test(s)).map(s=>fs.readFileSync(path.resolve(root,path.dirname(p),s),'utf8'));
+  console.log(await runPilot(html,scripts,p));
+ }})().catch(e=>{console.error(e);process.exitCode=1});
+}
