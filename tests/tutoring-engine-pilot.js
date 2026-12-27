@@ -20,7 +20,7 @@ async function runPilot(html,scripts,path){
  for(const [k,v] of Object.entries({year:'2026',paper:'all',topic:'all',area:'all',search:''}))doc.getElementById(k).value=v;
  const win={location:loc,document:doc,requestAnimationFrame:f=>f(),navigator:{clipboard:{writeText:async s=>{clipboard.value=s}}}};
  const inline=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n');
- const api=new Function('window','document','location','navigator','setTimeout','with(window){'+scripts.join('\n;\n')+'\n;\n'+inline+'\n;return {questions,render,year,paper:typeof paper==='undefined'?null:paper,area:typeof area==='undefined'?null:area,topic,search,grid,pack:typeof twoStage!=="undefined"?x=>hasReview(x)?twoStage.pack(x):null:reviewedPromptPack};}')(win,doc,loc,win.navigator,()=>{});
+ const api=new Function('window','document','location','navigator','setTimeout','with(window){'+scripts.join('\n;\n')+'\n;\n'+inline+'\n;return {questions,render,year,paper:typeof paper==="undefined"?null:paper,area:typeof area==="undefined"?null:area,topic,search,grid,pack:typeof twoStage!=="undefined"?x=>hasReview(x)?twoStage.pack(x):null:reviewedPromptPack};}')(win,doc,loc,win.navigator,()=>{});
  api.year.value='all';api.render();assert(api.grid.children.length===api.questions.length,'all year cards');
  const reviewed=api.questions.filter(x=>api.pack(x));let clicks=0;const ids=new Set();
  const totals={};for(const x of reviewed){const p=api.pack(x),key=x.y+':'+(x.p||0);totals[key]=(totals[key]||0)+p.marks;
