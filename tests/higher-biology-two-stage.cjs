@@ -5,10 +5,10 @@ const window={location:{href:origin+'/'+dir+'/Higher-Biology-Question-Explorer.h
 function check(ok,label){if(!ok)throw Error(label);}
 for(const file of [dir+'/biology-sources.js','assets/js/biology-prompts.js','assets/js/two-stage-source-review.js','assets/js/tutoring-engine.js','assets/js/stage-two-handoff.js'])new Function('window','URL',read(file))(window,URL);
 const lines=html.split('\n');
-const setup=lines.filter(l=>/^const (biologySources|twoStage2026|twoStage2025|twoStageEarlier|twoStageFor|twoStage)=|^function hasReview\(/.test(l)).join('\n');
+const setup=lines.filter(l=>/^const (biologySources|twoStage2026|twoStage2025|twoStage2024|twoStageEarlier|twoStageFor|twoStage)=|^function hasReview\(/.test(l)).join('\n');
 const questionData=lines.slice(lines.findIndex(l=>l.startsWith('const topicAreas=')),lines.findIndex(l=>l.startsWith('function updateTopics('))).join('\n').split(';const year=document')[0];
 const {twoStage,hasReview,questions}=new Function('window','sourceOrigin',setup+'\n'+questionData+'\nreturn {twoStage,hasReview,questions};')(window,origin);
-const keys={2025:'DBCABCCABADADADBDBBBCCDBC',2026:'ADABDCBBBAABCDDCCCCADCCDD'};
+const keys={2024:'DBDDBCBBADBBACCBDACCCADAC',2025:'DBCABCCABADADADBDBBBCCDBC',2026:'ADABDCBBBAABCDDCCCCADCCDD'};
 const counts={2022:41,2023:40,2024:40,2025:40,2026:39};
 let prompts=0;
 for(const [year,count] of Object.entries(counts)){
@@ -44,7 +44,7 @@ for(const item of questions){
     check(pack.check.includes(s.marking.principles),id+' written marking principles');
     check(!pack.hint.includes('haemocytometer: filled circles'),id+' no MCQ note leakage');
   }
-  if(item.y!==2026&&item.y!==2025)check(!pack.hint.includes('CHECKED ORIGINAL INPUT NOTES'),id+' no cross-year or cross-paper notes');
+  if(item.y!==2026&&item.y!==2025&&!(item.y===2024&&item.p===1))check(!pack.hint.includes('CHECKED ORIGINAL INPUT NOTES'),id+' no cross-year or cross-paper notes');
   prompts+=3;
 }
 const q=(y,p,n)=>questions.find(x=>x.y===y&&x.p===p&&x.q===n);
@@ -65,7 +65,8 @@ for(let n=1;n<=15;n++){
   }
   for(const page of writtenPages25[n-1])check(pack.check.includes('mi_NH_Biology_Paper-2_2025/page-'+page+'.png'),'2025 written marking image Q'+n);
 }
-for(const y of [2025,2026]){
+for(const [n,needle] of Object.entries({"6":"Page 3: year 2006–2020; solid line uses left axis children vaccinated (%) 84–94; dashed line uses right axis confirmed measles cases 0–2000. Solid line peaks in 2013 at 92.7%; dashed values at 2013, 2014 and 2015 are 1400, 100 and 100.","8":"Page 4: five wells on each starch agar plate, clockwise from top 0%, 5%, 10%, 15%, 20% amylase; each contains 100 µL.","11":"Page 5: A enters first carrier from below and travels right along carriers; B passes upward through second carrier; C passes downward through ATP synthase and curves right; D enters near bottom left of ATP synthase and points down.","12":"Page 6: flask contains 5 cm³ yeast solution, 5 cm³ glucose solution and 1 cm³ inhibitor solution; CO₂ probe is above liquid.","14":"Page 7: diagram length 1.5 mm; actual length 3 µm; 1 mm = 1000 µm.","15":"Page 7: vertical axis viable cell count, horizontal time. W low horizontal, X rising, Y high horizontal, Z falling.","17":"Page 8: horizontal time (minutes); vertical surviving bacteria (10³/cm³). Crosses 1%: (0,1000),(10,100),(20,0); open circles 0.5%: (0,1000),(10,600),(20,200),(30,0); filled circles 0.1%: (0,1000),(10,800),(20,500),(30,300),(40,100),(50,0).","18":"Page 9: grouped bars in order wheat (white), rice (grey), maize (black); vertical production in million tonnes. Approximate values by year: 1970 (160,520,320); 1980 (520,560,460); 1990 (540,560,420); 2000 (740,1020,1060); 2010 (1240,1280,1380); 2020 (1460,1300,1320).","25":"Page 12: proportions (%) habitat 1 white, habitat 2 grey. Elephant (31,6), giraffe (22,7), gazelle (14,4), warthog (8,5), zebra (12,5), wildebeest (13,73)."}))check(twoStage.pack(q(2024,1,Number(n))).hint.includes(needle),'2024 checked visual '+n);
+for(const y of [2024,2025,2026]){
   const fixture=q(y,1,1),record=window.StemBiologySources[y+':1:1'],saved=record.marking.text;
   record.marking.text='[PDF page 2]\n2. A 1';check(!hasReview(fixture),'reject mismatched key '+y);
   record.marking.text=saved;
