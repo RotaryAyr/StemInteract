@@ -46,6 +46,7 @@ async function runPilot(html,scripts,path){
  for(let i=0;i<api.questions.length;i++){
   const x=api.questions[i],c=api.grid.children[i],p=api.pack(x);
   if(!p){assert(!c.querySelector('.check-toggle'),'unexpected check button');continue}
+  assert(c.querySelector('.question-summary').textContent===x.d,'question excerpt is literal text, not interpreted HTML');
   assert(p.marks>0,'marks');assert(!ids.has(c.id)&&c.id===win.StemReviewHandoff.id(x),'unique id');ids.add(c.id);
   assert(p.hint.includes('Do not consult official marking instructions')&&p.solution.includes('Do not consult official marking instructions'),'independence');
   assert(!/BEGIN EXTRACTED QUESTION-SPECIFIC MARKING INSTRUCTIONS|QUESTION-SPECIFIC MARKING CRITERIA|EXTRACTED QUESTION-SPECIFIC OFFICIAL MARKING TEXT|Official marking PDF:/.test(p.hint+'\n'+p.solution),'marking leak');
