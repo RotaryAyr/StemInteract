@@ -32,6 +32,28 @@ const api=vm.runInContext(inline+'\n;({questions,render,reviewedPromptPack})',ct
 const sources=ctx.StemMathematicsSources,counts={},totals={},papers={},seen=new Set();let clicks=0,restores=0,images=0;
 const manifest=JSON.parse(fs.readFileSync(path.join(dir,'readable/manifest.json')));
 for(const m of manifest){assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(dir,m.file))).digest('hex'),m.sha256);for(let n=1;n<=m.pages;n++){const b=fs.readFileSync(path.join(dir,'readable',m.file.replace(/\.pdf$/i,''),'page-'+n+'.png'));assert.equal(b.subarray(1,4).toString(),'PNG');images++;}}
+// Verify representative notation that can be corrupted during PDF extraction.
+const notationCases={
+ '2022:1:3':'z_1*conjugate(z_2)',
+ '2022:1:7':'symmetrical about the y-axis',
+ '2022:2:8':'x^(-x)',
+ '2023:1:9':'[[-sqrt(3)/2,1/2],[-1/2,-sqrt(3)/2]]',
+ '2023:2:10':'x^(5*x^2)',
+ '2023:2:11':'10 litres per second',
+ '2024:1:8':'sqrt(tan(2*x))/(cos(2*x))^2',
+ '2024:2:7':'exp(2*sin(3*x))',
+ '2024:2:13':'x^3*exp(3*x)/(x+1)^2',
+ '2025:1:4':'transpose(A)*B',
+ '2025:2:11':'4*sqrt(x)/exp(x^2)',
+ '2025:2:17':'(1/10)*sqrt(h)',
+ '2026:1:3':'sqrt(3)+i',
+ '2026:2:5':'x^(4*x)',
+ '2026:2:8':'18*(2+sqrt(h))^6-1152'
+};
+for(const [key,expected] of Object.entries(notationCases)){
+ const x=api.questions.find(q=>[q.y,q.p,q.q].join(':')===key);
+ const pack=api.reviewedPromptPack(x);for(const p of [pack.hint,pack.solution,pack.check])assert(p.includes(expected),key+' '+expected);
+}
 nodes.year.value='all';api.render();assert.equal(api.questions.length,116);assert.equal(Object.keys(sources).length,116);assert.equal(nodes.grid.children.length,116);
 for(const [i,x] of api.questions.entries()){
  const key=[x.y,x.p,x.q].join(':'),id='review-'+[x.y,x.p,x.q].join('-'),card=nodes.grid.children[i],s=sources[key];assert(s?.question&&s?.marking,key);assert.equal(card.id,id);assert(!seen.has(id));seen.add(id);
@@ -43,7 +65,7 @@ for(const [i,x] of api.questions.entries()){
   assert.equal(prompt,ctx.StemTutoringEngine.promptFor(api.reviewedPromptPack(x),x,mode));assert(prompt.includes(x.y+' Paper '+x.p+', Question '+x.q+' ('+x.m+' marks)'),key);
   assert(prompt.includes(s.question.pdf),key);for(const p of s.question.parts)assert(prompt.includes('/'+s.question.pdf.replace(/\.pdf$/i,'')+'/page-'+p.page+'.png'),key);
   if(mode==='check'){assert(prompt.startsWith('STAGE 2'),key);assert(prompt.includes(s.marking.text),key);assert(prompt.includes('No retrospective credit'),key);}else{assert(prompt.startsWith('STAGE 1'),key);assert(!prompt.includes(s.marking.pdf),key);assert(!prompt.includes(s.marking.text),key);if(mode==='hint')assert(prompt.includes('one strategy-first hint'),key);if(mode==='explain')assert(prompt.includes(loc.origin+loc.pathname+'#'+id),key);}
-  if(x.y>=2023){assert(prompt.includes('QUESTION INPUTS (notation checked'),key);const inputs=prompt.split('QUESTION INPUTS (notation checked')[1].split('Use the exact original data')[0];assert.equal([...inputs.matchAll(/\[(\d+)\]/g)].reduce((sum,m)=>sum+Number(m[1]),0),x.m,key+' normalized mark total');}else assert(prompt.includes('EXTRACTED QUESTION TEXT (mechanical extraction'),key);
+  {assert(prompt.includes('QUESTION INPUTS (notation checked'),key);const inputs=prompt.split('QUESTION INPUTS (notation checked')[1].split('Use the exact original data')[0];assert.equal([...inputs.matchAll(/\[(\d+)\]/g)].reduce((sum,m)=>sum+Number(m[1]),0),x.m,key+' normalized mark total');}
   await card.querySelector('.copy-prompt').onclick({currentTarget:card.querySelector('.copy-prompt')});assert.equal(clipboard,prompt);clicks++;
  }
 }

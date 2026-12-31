@@ -57,3 +57,12 @@ The Mathematics build applies these repairs to both the question data used in tu
 Every correction specifies the source PDF SHA-256, page, question, expected extraction pattern, replacement and verification date. A changed PDF, missing match or duplicate match stops rebuilding with a review error. The correction file is maintained separately from generated output, so a normal rebuild preserves the repairs. Review the original image before adding or updating a correction; do not update a hash or pattern solely to make a failing build pass.
 
 Run `python3 tests/source-text-corrections.py` for changed-source and ambiguous-match safeguards. `node tests/mathematics-sources.cjs` verifies all five corrected expressions in source parts, HTML and both prompt modes, in addition to the existing coverage and source-hash checks.
+
+
+## Advanced Higher independent two-stage review (2022–2026)
+
+All 116 Advanced Higher Mathematics tutoring question inputs (545 marks) have been compared against the original question-page images. The year-specific plain-text mathematical transcriptions in `AH/Maths-AH/mathematics-two-stage.js` preserve the subparts, mark allocations, formulae, domains, restrictions, and relevant diagram data. The original question PDFs, readable HTML and marking-source extraction remain unchanged. The original image remains authoritative where notation or diagrams are uncertain.
+
+Stage 1 uses question-only data; Stage 2 supplies the official marking text and general marking principles with original page references, and assesses only the original answer. The review link restores the exact question. This verification covers question inputs, not a manual proofread of every official marking expression or any guarantee of an external tutor's answer.
+
+Run `node tests/advanced-higher-mathematics-two-stage.cjs`: 116 matched questions, 348 simulated prompt and copy interactions, 116 restored links, 20 PDF hashes and 281 page images. The test also checks the full mark totals of each reviewed question.

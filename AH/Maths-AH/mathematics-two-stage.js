@@ -1,4 +1,4 @@
-/* Advanced Higher two-stage prompts. 2023–2026 input notation checked against original question-page images; earlier text is mechanically extracted. */
+/* Advanced Higher two-stage prompts. 2022–2026 input notation checked against original question-page images. */
 (function(global){
 'use strict';
 const normalized2026={
@@ -105,7 +105,29 @@ const normalized2023={
   "2:14": "w=a+i*b, a,b positive real numbers. Given w^2=8+6*i, determine a and b. [4]",
   "2:15": "f'(x)=(x+1)/(1+(x+1)^4), and the first term in the Maclaurin expansion of f(x) is 1. (a) Find the Maclaurin expansion of f(x) through x^2 [3]. (b) Use u=(x+1)^2 to find the indefinite integral of (x+1)/(1+(x+1)^4) dx [3]. (c) Determine an expression for f(x) [2]."
 };
-const normalizedByYear={2023:normalized2023,2024:normalized2024,2025:normalized2025,2026:normalized2026};
+const normalized2022={
+  "1:1": "(a) Given y=(1-3*x)/(x^2+4), find dy/dx and simplify [3]. (b) Given f(x)=cosec(5*x), find f'(x) [2].",
+  "1:2": "Use Gaussian elimination to solve x-2*y+z=4; 2*x+y-3*z=3; x-7*y-4*z=9. [4]",
+  "1:3": "Given z_1=5+3*i, z_2=6+2*i, express z_1*conjugate(z_2) in the form a+i*b where a,b are real. [2]",
+  "1:4": "A curve satisfies y^3+4*y=2*x*y+1. (a) Use implicit differentiation to find dy/dx [3]. (b) Find the tangent gradient when y=-1 [1]. (c) Show the curve has no stationary point [2].",
+  "1:5": "(a) Find and simplify the Maclaurin expansion of exp(-4*x) through x^3 [2]. (b) Hence find the first four terms of the Maclaurin expansion of (3+2*x)/exp(4*x) [2].",
+  "1:6": "(a) Statement: For all odd numbers n, n^2+4 is prime. Find a counterexample [1]. (b) Prove directly that the difference between the cubes of any two consecutive integers is not divisible by 3 [3].",
+  "1:7": "(a) Using u=y^2+1 or otherwise, find the exact value of the definite integral from 0 to 5 of 4*y/sqrt(y^2+1) dy [4]. A model's cross-section is symmetrical about the y-axis; in the first quadrant its boundary is x=4*y/sqrt(y^2+1), 0<=y<=5, as in the original diagram. (b) State the area of the cross-section [1]. (c) Express y^2/(y^2+1) as a+b/(y^2+1), a,b real [1]. The curve is rotated through 2*pi radians about the y-axis with 0<=y<=5. (d) Find the model's volume [4].",
+  "2:1": "Express (3*x^2-3*x+5)/(x*(x^2+5)) in partial fractions. [3]",
+  "2:2": "Find the exact value of the definite integral from 0 to 3 of 4/(2*x+1) dx. [2]",
+  "2:3": "Use the Euclidean algorithm to find integers a,b such that 634*a+87*b=1. [3]",
+  "2:4": "Use integration by parts to find the indefinite integral of (x+2)*(2*x+7)^(1/2) dx. [3]",
+  "2:5": "A=[[1,3,1],[2,k,3],[k,18,-7]], rows shown, k real. Find the values of k such that A is singular. [3]",
+  "2:6": "First three terms are x+5, 3*x+2, 5*x-1, where x is a natural number. (a) Show that these form the start of an arithmetic sequence [2]. (b) Find a simplified expression for the 15th term [2]. (c) Given the sum of the first 20 terms is 1130, find x [2].",
+  "2:7": "z=3+i is a root of z^2-6*z+a=0, a real. (a) State the second root [1]. (b) Hence or otherwise find a [2]. The expression z^2-6*z+a is a factor of z^3-z^2-20*z+b, b real. (c) Find b [1].",
+  "2:8": "(a) Differentiate x*ln(x)-x with respect to x [2]. (b) Hence find the general solution of y'+y*ln(x)=x^(-x) [4].",
+  "2:9": "A=[[3,-2],[0,1]], rows shown. Prove by induction that A^n=[[3^n,1-3^n],[0,1]] for all natural numbers n. [5]",
+  "2:10": "Solve y''-4*y'+4*y=9*sin(x)+13*cos(x), given y=5 and y'=0 when x=0. [9]",
+  "2:11": "A parametric curve has x=arctan(2*t), dy/dx=6*t*(1+4*t^2), and y=5 when t=1. Find y in terms of t. [4]",
+  "2:12": "Let z=cos(theta)+i*sin(theta). (a) Use de Moivre's theorem to state an expression for z^4 [1]. (b) State and simplify the binomial expansion of (cos(theta)+i*sin(theta))^4 [3]. (c) Hence show (i) cos(4*theta)=8*cos(theta)^4-8*cos(theta)^2+1 [2]; (ii) sin(theta)*cot(4*theta) can be written in terms of cos(theta) only [2].",
+  "2:13": "A rotating spotlight is 10 m from a straight fence and makes one full revolution every 12 s at constant speed. In the original diagram L is the spotlight; G is the nearest point on the fence (LG perpendicular to the fence); P is where the beam hits the fence; theta is angle GLP; x is distance GP in metres, time t seconds. (a) Show (i) dtheta/dt=pi/6 radians/s [1], (ii) dx/dt=(5*pi/3)*sec(theta)^2 metres/s [4]. (b) Prove 1+tan(theta)^2=sec(theta)^2 [1]. (c) Hence or otherwise find the exact dx/dt when P is 5 m from G [3]."
+};
+const normalizedByYear={2022:normalized2022,2023:normalized2023,2024:normalized2024,2025:normalized2025,2026:normalized2026};
 const directory='AH/Maths-AH';
 function pack(x,origin){
  const s=(global.StemMathematicsSources||{})[[x.y,x.p,x.q].join(':')];if(!s||!s.question||!s.marking)return null;
