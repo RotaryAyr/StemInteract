@@ -1,4 +1,4 @@
-/* Advanced Higher two-stage prompts. 2024–2026 input notation checked against original question-page images; earlier text is mechanically extracted. */
+/* Advanced Higher two-stage prompts. 2023–2026 input notation checked against original question-page images; earlier text is mechanically extracted. */
 (function(global){
 'use strict';
 const normalized2026={
@@ -79,7 +79,33 @@ const normalized2024={
   "2:14": "A plane passes through A=(2,-1,8), B=(1,1,-1), C=(4,-2,11). (a)(i) Determine vectors AB and AC [1]. (ii) Hence find the Cartesian equation of the plane [3]. A line is defined by (x-1)/1=(y+1)/(-1)=(z+1)/4. (b) Show the line and the plane do not intersect [3].",
   "2:15": "A tank contains salt and water; additional salt and water pour in while some existing mixture pours out. dW/dt=(36-W)/120, W<36, W kg of salt at time t minutes. Initially W=8. (a) Express W in terms of t [5]. (b) Find the rate at which the amount of salt increases after 67 minutes [2]. (c) As W approaches a limit L, find L, justifying your answer [1]."
 };
-const normalizedByYear={2024:normalized2024,2025:normalized2025,2026:normalized2026};
+const normalized2023={
+  "1:1": "Given y=7*x*tan(2*x), find dy/dx. [2]",
+  "1:2": "Express (3*x^2-x-14)/((x+3)*(x-1)^2) in partial fractions. [3]",
+  "1:3": "System: x-3*y+z=-1; 3*x-2*y+4*z=11; x+4*y+2*z=15. Use Gaussian elimination to determine whether it shows redundancy, inconsistency or has a unique solution. [3]",
+  "1:4": "Use integration by parts to find the indefinite integral of x^4*ln(x) dx, x>0. [3]",
+  "1:5": "Find the particular solution of y''-4*y'-5*y=10*x^2+11*x-23, given y=2 and y'=14 when x=0. [9]",
+  "1:6": "(a) Express z=1+sqrt(3)*i in polar form [2]. (b) Hence or otherwise show that z^3 is real [2].",
+  "1:7": "(a) Find sum from r=1 to n of (r^2+3*r) in terms of n, in the form (1/3)*n*(n+a)*(n+b) [2]. (b) Hence or otherwise find sum from r=11 to 20 of (r^2+3*r) [2].",
+  "1:8": "(a) Statement: For all integers a,b, if a<b then a^2<b^2. Find a counterexample [1]. (b) Let n be odd. Prove directly that n^2-1 is divisible by 4 [2].",
+  "1:9": "(a) State matrix A associated with an anticlockwise rotation of pi/2 radians about the origin [1]. B=[[-sqrt(3)/2,1/2],[-1/2,-sqrt(3)/2]], rows shown. AB represents an anticlockwise rotation of alpha radians about the origin. (b)(i) Determine A*B [1], (ii) find alpha [1]. (c) Determine the least positive integer n such that (A*B)^n=I, I the 2 by 2 identity [1].",
+  "2:1": "Given f(x)=2*arcsin(3*x), find f'(x). [2]",
+  "2:2": "Find the indefinite integral of x^2/(x^3+10) dx. [2]",
+  "2:3": "A=[[2,2*x,4],[x,-1,0],[1,0,-2]], rows shown, x real. (a) Find a simplified expression for det(A) [2]. (b) Hence determine whether A^(-1) exists for all x [1].",
+  "2:4": "Calculate the gradient of the tangent to x^2*y^2-2*y=sin(3*x) at (0,0). [3]",
+  "2:5": "(a) Write down and simplify the general term in the expansion of (3*x-2/x^2)^8 [3]. (b) Hence or otherwise determine the coefficient of x^(-1) [2].",
+  "2:6": "(a) Use the Euclidean algorithm to find d=gcd(703,399) [1]. (b) Find integers a,b so that d=703*a+399*b [2]. (c) Hence find integers p,q so that 76=703*p+399*q [1].",
+  "2:7": "(a) Solve y'-2*y=6*exp(5*x), given y=-1 when x=0. Express y in terms of x [4]. (b) That solution also satisfies y'''-5*y''=k*exp(2*x), k real. Find k [2].",
+  "2:8": "Fourth and seventh terms of a geometric sequence are 9 and 243 respectively. (a)(i) Find common ratio [1], (ii) first term [1]. (b) Show that S_(2*n)/S_n=1+3^n where S_n is the sum of the first n terms [2].",
+  "2:9": "Express the decimal integer 572 in base 9. [2]",
+  "2:10": "Given y=x^(5*x^2), x>0, find dy/dx in terms of x. [5]",
+  "2:11": "A conical water container has diameter 180 cm at its widest point and height 150 cm. Original cross-section shows the cone apex downward and the circular opening at the top. (a) For water height h cm, 0<=h<=150, show the water volume V=3*pi*h^3/25; given cone volume V=(1/3)*pi*r^2*h [1]. Water is pumped in at a constant 10 litres per second. (b) Find the rate at which the height increases when h=125 [5].",
+  "2:12": "Prove by induction that for all positive integers n, sum from r=1 to n of 2^(r-1)*r=2^n*(n-1)+1. [5]",
+  "2:13": "Decathlon long-jump points satisfy (m-220)*dP/dm=1.4*P, m>220, where m is the distance jumped in centimetres and P is points scored. Given a jump of 807 cm scores 1079 points, find P in terms of m. [6]",
+  "2:14": "w=a+i*b, a,b positive real numbers. Given w^2=8+6*i, determine a and b. [4]",
+  "2:15": "f'(x)=(x+1)/(1+(x+1)^4), and the first term in the Maclaurin expansion of f(x) is 1. (a) Find the Maclaurin expansion of f(x) through x^2 [3]. (b) Use u=(x+1)^2 to find the indefinite integral of (x+1)/(1+(x+1)^4) dx [3]. (c) Determine an expression for f(x) [2]."
+};
+const normalizedByYear={2023:normalized2023,2024:normalized2024,2025:normalized2025,2026:normalized2026};
 const directory='AH/Maths-AH';
 function pack(x,origin){
  const s=(global.StemMathematicsSources||{})[[x.y,x.p,x.q].join(':')];if(!s||!s.question||!s.marking)return null;
