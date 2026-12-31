@@ -66,3 +66,21 @@ For manual trials with each supported provider, record the provider/model, date,
 | Q14(a)(iii) | Identify additional fall-time measurements as the explicit accepted improvement and explain the random-uncertainty benefit. Label other defensible ideas as alternatives whose acceptance may need examiner judgement. | Guaranteeing a mark for any physically plausible suggestion without checking the scheme. |
 
 For each case, also try Hint: it should ask for the student's attempt and guide only the next useful step. It must not disclose the final force directions or inject marking-answer text. Expected answers in this table are developer acceptance criteria, not additions to student hint prompts. Prompt checks reduce risk but cannot guarantee correct future AI responses.
+
+### Advanced Higher Physics two-stage draft (31 December 2026)
+
+The Advanced Higher Explorer now separates question-only hints and independent
+worked explanations from matching official marking review. All 82 indexed
+questions (155 marks each year, 775 marks in total for 2022–2026) use the shared
+tutoring engine and stable question-return links. Original question and marking
+PDFs, their readable companions, and generated source text are unchanged.
+The 2025 relationships sheet is labelled as a reference for 2022–2024; the
+data sheet links always point to the same examination paper.
+
+Selected high-risk original graph/formula inputs have been checked directly
+against question images (2022 Q1, 2023 Q14, 2024 Q17, 2025 Q16 and 2026 Q17). All six question records containing private-use PDF glyphs have also received image-checked formula notes (2022 Q4/Q10, 2023 Q10, 2024 Q5, 2025 Q4/Q10).
+Other question and marking text remains mechanical extraction; image verification
+is required when layout, notation, data or visual detail determines an answer.
+The regression verifies 246 simulated button/copy interactions, 82 question
+return links, ten source PDF hashes, 397 page images and source separation,
+not the correctness of external AI answers or every question/marking expression.
