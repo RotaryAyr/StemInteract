@@ -1,4 +1,4 @@
-/* Advanced Higher two-stage prompts. 2025 and 2026 input notation checked against original question-page images; earlier text is mechanically extracted. */
+/* Advanced Higher two-stage prompts. 2024–2026 input notation checked against original question-page images; earlier text is mechanically extracted. */
 (function(global){
 'use strict';
 const normalized2026={
@@ -54,7 +54,32 @@ const normalized2025={
   "2:17": "V=(1/5)*h^3 cubic centimetres of water, where h is the depth in cm. Water flows in at 6 cm^3/s and leaks out at (1/10)*sqrt(h) cm^3/s. Calculate the rate of change of depth when h=400. [4]",
   "2:18": "Let z=x+i*y, x,y real, with zbar=conjugate(z). (a)(i) Express zbar+i*z in Cartesian form [2]. (ii) Given x>y, find the argument of zbar+i*z [1]. When x<y, zbar+i*z=r*(cos(-3*pi/4)+i*sin(-3*pi/4)), where r is its modulus. (b) Use de Moivre's theorem to find both square roots of zbar+i*z in polar form [2]."
 };
-const normalizedByYear={2025:normalized2025,2026:normalized2026};
+const normalized2024={
+  "1:1": "Differentiate with respect to x: (a) y=cot(3*x) [2]; (b) f(x)=5*x*(4*x-7)^(1/2) [2].",
+  "1:2": "z=1+i. (a) Express z in polar form [2]. (b) Use de Moivre's theorem to evaluate z^8 [2].",
+  "1:3": "A geometric sequence of positive terms has third term 36 and fifth term 16. (a) Calculate the common ratio [2]. (b) Calculate the first term [1]. (c) State why the associated series has a sum to infinity [1]. (d) Find the sum to infinity [1].",
+  "1:4": "A=[[6,1],[11,3]], rows shown. (a) Find A^(-1) [2]. B=[[-4,3],[-5,2]]. (b) Find matrix M such that A*M=B [2].",
+  "1:5": "f(x)=x^3-x, x real. (a) Determine whether f is even, odd or neither [2]. (b) Show that the graph y=f(x) has a point of inflection [2].",
+  "1:6": "(a) Find the 2 by 2 matrix A for a reflection in the x-axis [1]. (b) Describe the transformation associated with B=[[0,1],[1,0]], rows shown [1]. (c) Find the 2 by 2 matrix C for a reflection in the x-axis followed by the transformation associated with B [2].",
+  "1:7": "A curve satisfies x^2*y+4*x*y^2=-32, y>0. (a) Use implicit differentiation to find an expression for dy/dx [3]. The curve has only one stationary point. (b) Find its coordinates [3].",
+  "1:8": "Use u=tan(2*x) to evaluate the definite integral from 0 to pi/8 of sqrt(tan(2*x))/(cos(2*x))^2 dx. [4]",
+  "2:1": "Given y=sin(7*x)/(1+x^2), find dy/dx. [2]",
+  "2:2": "Use the Euclidean algorithm to find integers a,b such that 533*a+455*b=13. [3]",
+  "2:3": "(a) Use Gaussian elimination to express z in terms of lambda for x-y-3*z=1; 2*x-3*y-5*z=8; x+2*y+lambda*z=-7 [4]. (b) State lambda for which the system is inconsistent [1]. (c) Determine the solution when lambda=-1 [1].",
+  "2:4": "Solve y''-2*y'-8*y=0 given y=-2 and y'=22 when x=0. [5]",
+  "2:5": "(a) State and simplify the general term in the expansion of (2*x^2-1/x^3)^16 [3]. (b) Hence or otherwise find the coefficient of 1/x^18 in that expansion [2].",
+  "2:6": "A parametric curve is given by x=t^2 and y=4*t*ln(t), t>0. Find fully simplified expressions for (a) dy/dx [3], (b) d^2y/dx^2 [3].",
+  "2:7": "(a) Find and simplify the Maclaurin expansions through x^3 of (i) exp(2*x) [2], (ii) sin(3*x) [2]. (b) Hence find the Maclaurin expansion of exp(2*sin(3*x)) through x^3 [2].",
+  "2:8": "A solid is formed by rotating part of y=1/sqrt(1+x^2) about the x-axis through 2*pi radians from x=0 to x=a. Its volume is pi^2/3. Determine a. [5]",
+  "2:9": "An arithmetic sequence has first term -3 and common difference d. (a) State an expression for the third term [1]. The eighth term is five times the third term. (b) Find d [1]. (c) Determine algebraically the least number of terms needed for the associated series to have sum greater than 500 [3].",
+  "2:10": "A heated metal rod's volume increases at a constant rate of 12 mm^3/minute. V=5*pi*r^3 throughout, r in mm. Find the rate at which r is increasing when r=10. [4]",
+  "2:11": "For each statement give a proof if true and a counterexample if false: A: The sum of the squares of any two consecutive integers is always prime. B: The sum of the squares of any two consecutive integers is always odd. [3]",
+  "2:12": "Given z=x+i*y, y!=0, solve z^2+20*zbar-156=0 where zbar is the complex conjugate of z. [5]",
+  "2:13": "(a) Express -2/(x*(x+1)) in partial fractions [2]. (b) Use integration by parts to find the indefinite integral of x*exp(3*x) dx [3]. (c) Using (a) and (b), solve y'-2*y/(x*(x+1))=x^3*exp(3*x)/(x+1)^2 [5].",
+  "2:14": "A plane passes through A=(2,-1,8), B=(1,1,-1), C=(4,-2,11). (a)(i) Determine vectors AB and AC [1]. (ii) Hence find the Cartesian equation of the plane [3]. A line is defined by (x-1)/1=(y+1)/(-1)=(z+1)/4. (b) Show the line and the plane do not intersect [3].",
+  "2:15": "A tank contains salt and water; additional salt and water pour in while some existing mixture pours out. dW/dt=(36-W)/120, W<36, W kg of salt at time t minutes. Initially W=8. (a) Express W in terms of t [5]. (b) Find the rate at which the amount of salt increases after 67 minutes [2]. (c) As W approaches a limit L, find L, justifying your answer [1]."
+};
+const normalizedByYear={2024:normalized2024,2025:normalized2025,2026:normalized2026};
 const directory='AH/Maths-AH';
 function pack(x,origin){
  const s=(global.StemMathematicsSources||{})[[x.y,x.p,x.q].join(':')];if(!s||!s.question||!s.marking)return null;
