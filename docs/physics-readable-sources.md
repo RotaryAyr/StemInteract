@@ -78,7 +78,7 @@ The 2025 relationships sheet is labelled as a reference for 2022–2024; the
 data sheet links always point to the same examination paper.
 
 Selected high-risk original graph/formula inputs have been checked directly
-against question images (2022 Q1, 2023 Q14, 2024 Q17, 2025 Q16 and 2026 Q17).
+against question images (2022 Q1, 2023 Q14, 2024 Q17, 2025 Q16 and 2026 Q17). All six question records containing private-use PDF glyphs have also received image-checked formula notes (2022 Q4/Q10, 2023 Q10, 2024 Q5, 2025 Q4/Q10).
 Other question and marking text remains mechanical extraction; image verification
 is required when layout, notation, data or visual detail determines an answer.
 The regression verifies 246 simulated button/copy interactions, 82 question
