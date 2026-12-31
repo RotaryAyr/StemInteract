@@ -45,6 +45,7 @@ for(const [i,x] of api.questions.entries()){
   if(mode==='check'){assert(prompt.startsWith('STAGE 2'),key);assert(prompt.includes(s.marking.text),key);assert(prompt.includes('No retrospective credit'),key);}else{assert(prompt.startsWith('STAGE 1'),key);assert(!prompt.includes(s.marking.pdf),key);assert(!prompt.includes(s.marking.text),key);if(mode==='hint')assert(prompt.includes('one strategy-first hint'),key);if(mode==='explain')assert(prompt.includes(loc.origin+loc.pathname+'#'+id),key);}
   assert(prompt.includes(s.question.text),key+' same original extraction');
   const note=ctx.StemAHPhysicsTwoStage.visualNotes[x.y+':'+x.q];if(note)assert(prompt.includes(note),key+' checked input note');
+  if(/[\uE000-\uF8FF\uFFFD]/.test(s.question.text))assert(note,key+' checked repair for damaged PDF glyphs');
   assert(prompt.includes(s.question.pdf+'#page=2'),key+' same-year data sheet');
   assert(prompt.includes('NAH_Physics_Relationships-sheet_'+(x.y===2026?2026:2025)+'.pdf'),key+' relationships link');
   if(x.y<2025)assert(prompt.includes('2025 edition, not the original year'),key+' reference label');
