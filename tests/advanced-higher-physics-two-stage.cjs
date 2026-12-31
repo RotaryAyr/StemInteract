@@ -4,7 +4,7 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..'),dir=path.join(root,'AH/Ph_AH'),filename='Advanced-Higher-Physics-Question-Explorer.html',html=fs.readFileSync(path.join(dir,filename),'utf8');
 const loc=new URL('https://deploy-preview-test--steminteract.netlify.app/AH/Ph_AH/Advanced-Higher-Physics-Question-Explorer.html');
-let clipboard='',scrolled='';
+let clipboard='',scrolled='';const windowEvents={};
 class Node {
  constructor(){this.children=[];this.style={};this.value='';this.textContent='';this.className='';this.id='';this.attrs={};this.events={};this.selectors={};this.classList={add:x=>{this.className+=' '+x},remove:x=>{this.className=this.className.replace(x,'')}}}
  set innerHTML(s){this._html=s;this.children=[];this.selectors={}}
@@ -20,7 +20,7 @@ class Node {
 const ids=['year','section','course-topic','search','grid','question-count','empty','marking','topic-notes','relationships'],nodes=Object.fromEntries(ids.map(k=>[k,new Node()]));
 nodes.year.value='2026';nodes.section.value=nodes['course-topic'].value='all';
 const document={getElementById:id=>nodes[id]||nodes.grid.children.find(n=>n.id===id),createElement:()=>new Node(),execCommand:()=>true};
-const ctx=vm.createContext({URL,AbortController,clearTimeout,fetch:async()=>({ok:true,body:{getReader:()=>({read:async()=>({done:false,value:new Uint8Array([37,80,68,70,45])}),cancel:async()=>{}})}}),location:loc,document,navigator:{clipboard:{writeText:async s=>{clipboard=s}}},requestAnimationFrame:f=>f(),setTimeout:()=>0});
+const ctx=vm.createContext({URL,addEventListener:(event,handler)=>{windowEvents[event]=handler},AbortController,clearTimeout,fetch:async()=>({ok:true,body:{getReader:()=>({read:async()=>({done:false,value:new Uint8Array([37,80,68,70,45])}),cancel:async()=>{}})}}),location:loc,document,navigator:{clipboard:{writeText:async s=>{clipboard=s}}},requestAnimationFrame:f=>f(),setTimeout:()=>0});
 ctx.window=ctx;
 for(const file of ['marking-availability.js','marking-resources.js','physics-sources.js','physics-prompts.js','tutoring-engine.js','physics-two-stage.js','stage-two-handoff.js']){
  const filePath=file==='physics-sources.js'||file==='physics-two-stage.js'?path.join(dir,file):path.join(root,'assets/js',file);
@@ -55,7 +55,7 @@ for(const [i,x] of api.questions.entries()){
  }
 }
 for(const [y,n] of Object.entries(counts)){nodes.year.value=y;api.render();assert.equal(nodes.grid.children.length,n);}
-for(const x of api.questions){const id='review-'+[x.y,0,x.q].join('-');loc.hash=id;nodes.year.value='2026';nodes.section.value='Electromagnetism';nodes['course-topic'].value='Fields';nodes.search.value='not this';assert(ctx.StemTutoringEngine.restore(api.questions,{year:nodes.year,topic:nodes.section,search:nodes.search},z=>!!api.reviewedPromptPack(z)));nodes['course-topic'].value='all';api.render();ctx.StemReviewHandoff.focus();assert.equal(scrolled,id);assert.equal(nodes.year.value,String(x.y));assert.equal(nodes.section.value,'all');assert.equal(nodes.search.value,'');restores++;}
+for(const x of api.questions){const id='review-'+[x.y,0,x.q].join('-');loc.hash=id;nodes.year.value='2026';nodes.section.value='Electromagnetism';nodes['course-topic'].value='Fields';nodes.search.value='not this';assert(windowEvents.hashchange());assert.equal(scrolled,id);assert.equal(nodes.year.value,String(x.y));assert.equal(nodes.section.value,'all');assert.equal(nodes.search.value,'');restores++;}
 assert.deepEqual(counts,{2022:16,2023:16,2024:17,2025:16,2026:17});
 assert.deepEqual(totals,{2022:155,2023:155,2024:155,2025:155,2026:155});
 const sample=api.questions[0], original=sources[sample.y+':0:'+sample.q].marking.text;
