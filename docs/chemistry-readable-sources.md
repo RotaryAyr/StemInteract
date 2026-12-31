@@ -43,3 +43,24 @@ node tests/human-biology-sources.cjs
 The wrapper uses `scripts/chemistry-source-index.cjs` and the shared `scripts/readable_papers.py`. It needs pdfplumber, pypdfium2, Pillow, reportlab and Node locally. `NODE_BINARY` selects a Node executable; `--level N5`, `--level Higher`, `--level AH` and `--no-images` are supported. Generated assets are committed, so Netlify requires no conversion dependencies. Manifests record the unchanged original hashes and page counts.
 
 Source checks cover all 548 question/marking pairs, 50 PDF hashes, 1,095 images, 1,096 prompt payloads and all 375 MCQ answer rows. Regression examples cover MCQ/written isolation, a chemical subscript formula, written-answer context and the image-check guidance. The shared suite exercises 4,922 real prompts across 17 explorers. Browser and visual samples cover each level; these checks are not a claim that every chemical expression or answer has been manually proofread.
+
+### Advanced Higher Chemistry two-stage draft (31 December 2026)
+
+All 183 indexed questions (125 Section 1 multiple-choice and 58 written
+questions; 550 marks in total, 110 per year, 2022–2026) now use the shared
+two-stage tutoring engine. Stage 1 does not contain marking answers. Stage 2
+contains the matching official marking material and checks only the original
+attempt. The original papers, marking instructions, images and generated source
+transcriptions are unchanged. The January 2026 data booklet is hosted locally;
+the legacy earlier-edition link is labelled as potentially redirected.
+
+All 125 multiple-choice keys were checked against the original five marking-key
+images (page 4 of each marking PDF) and compared to extracted rows.
+Selected original input details were checked directly in 2022 Section 2 Q1
+(including the damaged PDF glyph equation), 2023 Q10, 2024 Q6, 2025 Q5,
+and 2026 Q10. Other source text remains mechanically extracted and must be
+checked against original images where layout, notation or structural details
+are material. The offline regression passes 549 simulated button/copy
+interactions, 183 return-link restorations, all 15 source PDF hashes and
+360 page-image existence/signature checks. This is not an external AI answer
+or full individual diagram/marking-expression audit.
