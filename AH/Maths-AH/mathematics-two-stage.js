@@ -1,7 +1,7 @@
-/* Advanced Higher two-stage prompts. 2026 input notation checked against original question-page images; older text is mechanically extracted. */
+/* Advanced Higher two-stage prompts. 2025 and 2026 input notation checked against original question-page images; earlier text is mechanically extracted. */
 (function(global){
 'use strict';
-const normalized={
+const normalized2026={
   "1:1": "Differentiate (a) y=3*x^4*sec(2*x) [2]; (b) f(x)=exp(5*x)/(2*x+1), simplifying your answer [3].",
   "1:2": "Use Gaussian elimination to solve x+y-z=9; 2*x-y+3*z=-2; 3*x+2*y-2*z=21. [4]",
   "1:3": "z=sqrt(3)+i. (a) Express z in polar form [2]. (b) Use de Moivre’s theorem to show z^3 is purely imaginary [2].",
@@ -26,12 +26,41 @@ const normalized={
   "2:15": "Let r be a positive real number. Statement: If r is irrational then sqrt(r) is irrational. (a) Write the contrapositive [1]. (b) Hence prove the statement true [3].",
   "2:16": "(a) Given y=ln(cos(x)), 0<=x<pi/2, show dy/dx=-tan(x) [2]. For g(x), integral x*g(x) dx = 2*x*tan(2*x) - integral 2*tan(2*x) dx. (b)(i) Determine exact value of definite integral x*g(x) dx from 0 to pi/6 [2]. (ii) Find g(x) in terms of x [1]."
 };
+const normalized2025={
+  "1:1": "Use the binomial theorem to expand (1/x-3*x)^4. Simplify your answer. [4]",
+  "1:2": "Given f(x)=(2*x^3+x)/(3+2*x), find f'(x). Simplify your answer. [3]",
+  "1:3": "z=11+10*i and w=3-2*i. Find z/w in the form a+b*i, where a,b are real. [2]",
+  "1:4": "A=[[-3,2],[0,1]], B=[[2,2],[5,lambda]], rows shown, lambda real. (a) Find 3*A+2*B [1]. (b)(i) Find transpose(A)*B [2]. (ii) Find an expression for det(transpose(A)*B) [1]. (iii) Determine lambda such that transpose(A)*B is singular [2].",
+  "1:5": "Find the indefinite integral of 1/(1+4*x^2) dx. [2]",
+  "1:6": "On a suitable domain y=f(x), f(x)=(x^2+x+5)/(x-2). (a) Express f(x) as A*x+B+C/(x-2), A,B,C constants [2]. (b) State equations of the vertical and non-vertical asymptotes [2].",
+  "1:7": "Solve y'=y/(2*x-1), x,y>1, given y=12 when x=5. Express y in terms of x. [5]",
+  "1:8": "Planes pi_1: x-y+4*z=-6; pi_2: 2*x+3*y+z=15; pi_3: 3*x+2*y-2*z=16. (a) Use Gaussian elimination to find T, the intersection of the three planes [4]. Line L_1: (x+4)/3=(y-7)/2=(z-4)/1. (b) Find P, the intersection of L_1 and pi_3 [3]. Line L_2 passes through T and P. (c) Find parametric equations of L_2 [2].",
+  "2:1": "Given f(x)=arccos(4*x), find f'(x). [2]",
+  "2:2": "A curve satisfies 2*y^2+4*x*exp(2*y)=3*x. Find dy/dx in terms of x and y. [3]",
+  "2:3": "Express (2*x^2-18*x+4)/((x-1)*(x-3)*(x+5)) in partial fractions. [3]",
+  "2:4": "(a) Use the Euclidean algorithm to find d=gcd(1118,416) [1]. (b) Hence find integers a,b such that 1118*a+416*b=d [2].",
+  "2:5": "Use logarithmic differentiation to find dy/dx for y=x^(cot(x)), giving the answer in terms of x. [5]",
+  "2:6": "(a) Find and simplify the Maclaurin expansion for cos(3*x) through x^4 [2]. (b) Hence find and simplify the Maclaurin expansion for (cos(3*x))^2 through x^4 [2].",
+  "2:7": "On a suitable domain x=t^2, y=tan(t). Find in terms of t (a) dy/dx [2], (b) d^2y/dx^2 [3].",
+  "2:8": "Matrix A satisfies A^2=6*A-I, where I is the identity. (a) Express A^3 in the form p*A+q*I, p,q real [2]. A is non-singular. (b) Find a similar expression for A^(-1) in terms of A and I [2].",
+  "2:9": "Velocity v=2*t+exp(5*t) metres per second at time t seconds. (a) Find displacement s in metres as a function of t, given s=0 at t=0 [2]. (b) Show acceleration is always positive [2].",
+  "2:10": "Find and fully factorise an expression for sum from r=1 to n of (r^3-3*r). [2]",
+  "2:11": "(a) Using u=2*x^2 or otherwise, find the indefinite integral of x*exp(-2*x^2) dx [2]. The original diagram shows part of y=4*sqrt(x)/exp(x^2). The curve is rotated through 2*pi radians about the x-axis from x=0 to x=1. (b) Calculate the exact volume generated [3]. Inspect the original diagram if needed; the interval is stated explicitly.",
+  "2:12": "Solve y''-8*y'+15*y=15*x^2-31*x+40, given y=4 and y'=13 when x=0. [9]",
+  "2:13": "An infinite geometric sequence of positive numbers has second term 100 and fourth term 16. (a)(i) Determine the common ratio [2], (ii) first term [1]. (b) Explain why the associated series has a sum to infinity [1]. (c) Determine this sum [1]. Each term is multiplied by a real number k, k!=0. (d) State the effect on (i) the common ratio [1], (ii) the sum to infinity of the associated series [1].",
+  "2:14": "Find the general solution of y'-(2/x)*y=x^2*(sec(3*x))^2. Give your answer as y=f(x). [5]",
+  "2:15": "Prove by induction that for all positive integers n, sum from r=1 to n of 1/((2*r+1)*(2*r-1)) = n/(2*n+1). [5]",
+  "2:16": "Use integration by parts to find the indefinite integral of exp(2*x)*sin(5*x) dx. [5]",
+  "2:17": "V=(1/5)*h^3 cubic centimetres of water, where h is the depth in cm. Water flows in at 6 cm^3/s and leaks out at (1/10)*sqrt(h) cm^3/s. Calculate the rate of change of depth when h=400. [4]",
+  "2:18": "Let z=x+i*y, x,y real, with zbar=conjugate(z). (a)(i) Express zbar+i*z in Cartesian form [2]. (ii) Given x>y, find the argument of zbar+i*z [1]. When x<y, zbar+i*z=r*(cos(-3*pi/4)+i*sin(-3*pi/4)), where r is its modulus. (b) Use de Moivre's theorem to find both square roots of zbar+i*z in polar form [2]."
+};
+const normalizedByYear={2025:normalized2025,2026:normalized2026};
 const directory='AH/Maths-AH';
 function pack(x,origin){
  const s=(global.StemMathematicsSources||{})[[x.y,x.p,x.q].join(':')];if(!s||!s.question||!s.marking)return null;
  const q=s.question,m=s.marking,base=origin+'/'+directory+'/',abs=p=>new URL(p,base).href,images=(z)=>z.parts.map(p=>abs('readable/'+z.pdf.replace(/\.pdf$/i,'')+'/page-'+p.page+'.png')).join('\n');
- const checked=x.y===2026?normalized[x.p+':'+x.q]:null;
- const common='You are a supportive Scottish Advanced Higher Mathematics tutor. '+x.y+' Paper '+x.p+', Question '+x.q+' ('+x.m+' marks). '+(x.p===1?'Non-calculator: show exact hand methods.':'Calculator permitted; show mathematical working.')+'\nSource: SQA / Qualifications Scotland. Original question PDF: '+abs(q.pdf)+'#page='+q.parts[0].page+'\nReadable question: '+abs(q.html)+'\nOriginal question page images:\n'+images(q)+'\nFormula list: use the original paper.\n\n'+(checked?'QUESTION INPUTS (notation checked against original question-page images; * denotes multiplication, ^ a power, sqrt a square root, exp the exponential, primes derivatives, matrices listed by rows):\n'+checked:'EXTRACTED QUESTION TEXT (mechanical extraction, not fully image-verified):\n'+q.text+'\nIf fractions, powers, matrices, vectors, bounds or diagrams are ambiguous, inspect the original page images before interpreting. Ask for only the missing detail if inaccessible. Do not guess from the topic or marking answers.')+'\n\nUse the exact original data and restrictions, appropriate Advanced Higher methods and UK English. If an actual graph or diagram is required, provide a visible labelled SVG/PNG or equivalent, not just a description. Never claim to have viewed a source or produced an output that you have not. AI may make mistakes.\n\n';
+ const checked=normalizedByYear[x.y]?.[x.p+':'+x.q];
+ const common='You are a supportive Scottish Advanced Higher Mathematics tutor. '+x.y+' Paper '+x.p+', Question '+x.q+' ('+x.m+' marks). '+(x.p===1?'Non-calculator: show exact hand methods.':'Calculator permitted; show mathematical working.')+'\nSource: SQA / Qualifications Scotland. Original question PDF: '+abs(q.pdf)+'#page='+q.parts[0].page+'\nReadable question: '+abs(q.html)+'\nOriginal question page images:\n'+images(q)+'\nFormula list: use the original paper.\n\n'+(checked?'QUESTION INPUTS (notation checked against original question-page images; * denotes multiplication, ^ a power, sqrt a square root, exp the exponential, primes derivatives, matrices listed by rows):\n'+checked:'EXTRACTED QUESTION TEXT (mechanical extraction, not fully image-verified):\n'+q.text+'\nIf fractions, powers, matrices, vectors, bounds or diagrams are ambiguous, inspect the original page images before interpreting. Ask for only the missing detail if inaccessible. Do not guess from the topic or marking answers.')+'\n\nUse the exact original data and restrictions, appropriate Advanced Higher methods and UK English. Where a diagram determines the answer, inspect the original image and verify the complete boundaries, even when the notation has been checked. If inaccessible, ask only for the missing visual detail; do not guess. If an actual graph or diagram is required, provide a visible labelled SVG/PNG or equivalent, not just a description. Never claim to have viewed a source or produced an output that you have not. AI may make mistakes.\n\n';
  const independent=common+'STAGE 1 — INDEPENDENT TUTORING. Do not consult official marking instructions, worked answers or answer sites. Do not claim official marks. ';
  const hint=independent+'Ask what I have tried and give one strategy-first hint, then wait. Do not reveal the full solution unless explicitly requested. Offer similar AI-generated practice if useful.';
  const solution=independent+'I explicitly request the complete independent worked solution. State the approach, show all algebra, proof steps, exact values and required justifications, and check the result. Do not use the marking instructions.';

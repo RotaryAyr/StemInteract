@@ -43,7 +43,7 @@ for(const [i,x] of api.questions.entries()){
   assert.equal(prompt,ctx.StemTutoringEngine.promptFor(api.reviewedPromptPack(x),x,mode));assert(prompt.includes(x.y+' Paper '+x.p+', Question '+x.q+' ('+x.m+' marks)'),key);
   assert(prompt.includes(s.question.pdf),key);for(const p of s.question.parts)assert(prompt.includes('/'+s.question.pdf.replace(/\.pdf$/i,'')+'/page-'+p.page+'.png'),key);
   if(mode==='check'){assert(prompt.startsWith('STAGE 2'),key);assert(prompt.includes(s.marking.text),key);assert(prompt.includes('No retrospective credit'),key);}else{assert(prompt.startsWith('STAGE 1'),key);assert(!prompt.includes(s.marking.pdf),key);assert(!prompt.includes(s.marking.text),key);if(mode==='hint')assert(prompt.includes('one strategy-first hint'),key);if(mode==='explain')assert(prompt.includes(loc.origin+loc.pathname+'#'+id),key);}
-  if(x.y===2026)assert(prompt.includes('QUESTION INPUTS (notation checked'),key);
+  if(x.y>=2025){assert(prompt.includes('QUESTION INPUTS (notation checked'),key);const inputs=prompt.split('QUESTION INPUTS (notation checked')[1].split('Use the exact original data')[0];assert.equal([...inputs.matchAll(/\[(\d+)\]/g)].reduce((sum,m)=>sum+Number(m[1]),0),x.m,key+' normalized mark total');}else assert(prompt.includes('EXTRACTED QUESTION TEXT (mechanical extraction'),key);
   await card.querySelector('.copy-prompt').onclick({currentTarget:card.querySelector('.copy-prompt')});assert.equal(clipboard,prompt);clicks++;
  }
 }
