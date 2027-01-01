@@ -1,0 +1,42 @@
+/* Accounting adapter: scoped question-only tutoring and independent official marking review. */
+(function(global){
+'use strict';
+const Q=global.StemAHAccountingQuestionPages,M=global.StemAHAccountingMarkingPages;
+const base='https://steminteract.uk/AH/Ac-AH/';
+const paper=y=>'NAH_Accounting_QP_'+y+'.PDF';
+const markingFile=y=>'mi_NAH_Accounting_mi_'+y+'.PDF';
+const sheet=y=>[2024,2025,2026].includes(y)?'mi_NAH_Accounting_Spreadsheet_'+y+'.XLSX':null;
+const booklet='NAH_Accounting_Answer-booklet_2025.PDF';
+const url=(file,page)=>base+file+(page?'#page='+page:'');
+const range=(start,end)=>Array.from({length:end-start+1},(_,i)=>start+i);
+const present=(pages,file,ns)=>ns.length>0&&ns.every(n=>typeof pages?.[file]?.[n]==='string'&&pages[file][n].trim().length>30);
+const extracts=(pages,file,ns)=>ns.map(n=>'--- ORIGINAL PDF PAGE '+n+' ---\n'+pages[file][n]).join('\n\n');
+const links=(file,ns)=>ns.map(n=>url(file,n)).join('\n');
+function create(rows){
+const byId=new Map(rows.map(x=>[x.year+':'+x.id,JSON.stringify(x)]));
+function available(x){
+ if(!x||byId.get(x.year+':'+x.id)!==JSON.stringify(x)||!Number.isInteger(x.marks)||x.marks<1||!Number.isInteger(x.id)||x.id<1||x.contextStart>x.page||x.page>x.contextEnd||x.miPage<4||x.miEnd<x.miPage)return false;
+ const qp=paper(x.year),mi=markingFile(x.year);
+ return !!(present(Q,qp,range(x.contextStart,x.contextEnd))&&present(M,mi,range(x.miPage,x.miEnd))&&present(M,mi,[2,3])&&(!x.formulaPage||present(Q,qp,[x.formulaPage]))&&(!x.bookletPage||x.year===2025&&present(Q,booklet,[x.bookletPage])));
+}
+function pack(x){
+ if(!available(x))return null;
+ const qp=paper(x.year),mi=markingFile(x.year),qn=range(x.contextStart,x.contextEnd),mn=range(x.miPage,x.miEnd);
+ let context='You are a supportive Scottish Advanced Higher Accounting tutor. I am revising the '+x.year+' written examination, Question '+x.q+' — '+x.topic+' ('+x.marks+(x.marks===1?' mark':' marks')+'). Answer or assess ONLY this selected part, not other parts printed on the same pages. Both sections are compulsory, total 140 marks (Section 1: 80, Section 2: 60); this is a '+x.marks+'-mark part, not a full-paper attempt.\nOriginal question PDF, selected wording on page '+x.page+': '+url(qp,x.page)+'\nAll original context pages (including common data and continuation):\n'+links(qp,qn)+'\n\nBEGIN EXTRACTED ORIGINAL QUESTION PAGES\n'+extracts(Q,qp,qn)+'\nEND EXTRACTED ORIGINAL QUESTION PAGES';
+ if(x.formulaPage)context+='\n\nOfficial variance formulae sheet: '+url(qp,x.formulaPage)+'\nBEGIN EXTRACTED FORMULAE SHEET\n'+extracts(Q,qp,[x.formulaPage])+'\nEND EXTRACTED FORMULAE SHEET';
+ if(x.bookletPage)context+='\n\nOriginal blank answer booklet, worksheet for Question 1: '+url(booklet,x.bookletPage)+'\nBEGIN EXTRACTED BLANK WORKSHEET\n'+extracts(Q,booklet,[x.bookletPage])+'\nEND EXTRACTED BLANK WORKSHEET. Follow the worksheet headings and columns; no filled answers are present.';
+ if(x.year===2025&&x.q==='2 Part B (a)')context+='\nChecked original source note: page 7 calls the data Year 2 but part (a) asks for Year 3. Flag the discrepancy, state any assumption explicitly and use only the printed data; do not invent new year figures.';
+ if(x.year===2026&&x.q.startsWith('4'))context+='\nChecked original source note: page 10 really prints current-asset subtotals of 758,000 and 58,000, inconsistent with the line items and total assets. Do not silently treat these as correct or replace the printed data. Flag the inconsistency if relevant, calculate from itemised figures and explain the reconciliation.';
+ context+='\n\nThese are layout-preserved mechanical transcriptions, not proof of visual inspection. Open and inspect the original PDF where tables, columns, monetary units, minus signs, brackets, marks, dates, headings, superscripts, formulae, discount factors or figures are ambiguous. Do not invent missing rows or data, transpose columns, silently repair a printed error, or use another question or year. Ask only for the specific indispensable page or image if you cannot reliably read it. Distinguish exam facts from your own assumptions and explain any source discrepancy. Use Scottish accounting conventions and UK English. Treat exam companies as fictional; no real investment or personalised financial advice is requested.';
+ const methods=' Use the stated £, £000 or £million units, dates, accounting period and requested rounding. Show formula, substitution and labelled workings; carry sufficient precision until the requested rounding point. Use appropriate signs and debit/credit or cash-flow classifications, check totals, balances and reconciliations without forcing an artificial balance. Distinguish cash flow from profit, fixed from variable costs, marginal from absorption costing, adverse from favourable variances, and mark-up from margin where applicable. When a later part depends on earlier work, ask for the earlier figure or independently derive only the prerequisite if needed; label it rather than solving unrelated parts.';
+ const hint=context+methods+'\n\nAsk what I have tried first. Give one small strategy-first hint at a time and pause. Help me select the method or identify the next step, without revealing the final amount, a completed account, filled statement or full solution unless explicitly asked.';
+ const solution=context+methods+'\n\nExplain the complete selected answer independently. Provide actual completed, clearly labelled exam-standard accounts, statements, budgets or schedules when requested, in readable tables with dates, monetary units, appropriate columns, line labels, intermediate totals and balances. Use conventional debit/credit or running-balance columns for ledger accounts; a contract account may use a properly structured contract cost and profit layout as appropriate to the task. Do not substitute prose for the required account or statement. For statements, apply the IAS framework specified in the question and distinguish workings from the final statement; retain supplied worksheet headings for 2025 Q1(a). Verify arithmetic independently and reconcile where applicable. If asked to create an actual file, graph or other visual, deliver it visibly if tools permit; do not claim an unseen or uncreated artifact. State limitations. Do not claim official marks.';
+ let marking='Original official PDF marking instructions for the same year, with relevant layout and workings pages:\n'+links(mi,mn)+'\n\nBEGIN EXTRACTED OFFICIAL MARKING PAGES (selected part only; adjacent parts may share pages)\n'+extracts(M,mi,mn)+'\nEND EXTRACTED OFFICIAL MARKING PAGES\n\nBEGIN SAME-PAPER GENERAL MARKING PRINCIPLES\n'+links(mi,[2,3])+'\n'+extracts(M,mi,[2,3])+'\nEND SAME-PAPER GENERAL MARKING PRINCIPLES';
+ if(sheet(x.year))marking+='\nOfficial supplementary marking spreadsheet: '+url(sheet(x.year))+'. The PDF is authoritative; use the spreadsheet only as supplementary evidence if accessible.';
+ marking+='\n\nUse only the selected part '+x.q+' and its '+x.marks+' marks. Neighbouring parts in shared page extracts are NOT additional marks. The actual PDF layout, red mark annotations, brackets, grouped ticks, symbols, line labels and alternative formats take precedence over text extraction; examine the original pages when needed. Apply positive marking, published consequentiality (follow through a candidate’s original calculative error as authorised), accepted alternatives, grouped mark points and limits. Do not award marks for incorrect figures unsupported by working. Do not award the same mark twice, impose invented layout penalties, or demand an exact model-answer format when another is authorised. Check the original visible account or statement, all workings, headings, dates, units, labels, debit/credit or other required columns, subtotal, classification and balances. Distinguish a calculation or prose description from an actually supplied account or statement. If layout or marks are ambiguous or evidence is missing, ask for the specific original source or distinguish unverified marks and examiner judgement from confirmed marks. Do not repair or finish a candidate’s answer before scoring. Present a mark-by-mark breakdown referencing the accessible criteria; explain discrepancies and improvements separately.';
+ return global.StemTutoringEngine.fromParts({marks:x.marks,hint,solution,questionContext:context,marking});
+}
+return {available,pack};
+}
+global.StemAHAccountingTwoStage={create,paper,markingFile,sheet,booklet,url};
+})(window);
