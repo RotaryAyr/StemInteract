@@ -1,0 +1,51 @@
+/* Advanced Higher Biology source adapter. Checked notes describe original inputs, not worked answers. */
+(function(global){
+'use strict';
+// Transcribed independently from official Section 1 marking-key page images.
+const verifiedKeys={2022:'BBAAACCBBDBDDBDCCDDA',2023:'BBCADDCABDCCDCBBADCA',2024:'BCBBACDBDCAADBDACBCA',2025:'DCCCDACBAACBDDAABCDB',2026:'DDACBACDABBACCDCBBDA'};
+const visualNotes={
+ '2022:2:1':'Supplement page 3: Figure 2 is percentage change in total antibody hits, with four groups Cntl, M vac, M mild and M sev. Figure 3 instead plots proportion of antibody types still present, with three groups Cntl, M mild and M sev; its vertical axis starts at 0.2, not zero, and has 0.01 grid intervals. Read median lines separately from quartiles and whiskers.',
+ '2023:2:1':'Supplement page 2, Figure 2: table columns are pre-treatment intensity; single-dose number of children, number cured, percentage cured; double-dose number of children, number cured, percentage cured. Light (1–99 epg): 225,220,98; 191,182,95. Moderate (100–399 epg): 79,49,62; 77,63,82. Heavy (≥400 epg): 53,28,53; 71,45,63. Use the stated experimental dosage and tablet strength only for the exam calculation, not medical advice.',
+ '2024:2:1':'Supplement page 2: PI(%) = ((number of flies in odour chamber − number of flies in control chamber) / total number of flies in odour and control chambers) × 100. Table 1 ordered pairs (odour, control) for trials 1 to 5 are (20,4), (18,3), (21,2), (19,4), (21,1). The fraction bar spans the entire difference and denominator.',
+ '2025:2:1':'Supplement page 2, Figure 1A: L1 is the short diagonal measure at the base of the dactyl; L2 is the dashed horizontal measure to the tip of the dactyl; L3 is overall claw length. Figure 1B plots claw strength (N) against the ratio L1/L2; filled points are original claws, open points are regenerated claws. Inspect the plotted points and the separate later figures.',
+ '2026:2:1':'Supplement page 3, Figure 3: mean myoglobin levels are grams per 100 grams of muscle, not mg per gram. The rows mastohumeralis, dorsal scalenus, sternohyoideus, epaxial and hypaxial muscles have values 1.696, 2.357, 1.524, 4.374, 4.660 respectively. Figure 4 key: black = common; white = striped; grey = Atlantic spotted dolphin. Supplement page 4: Figure 5 uses white bars for descent and grey bars for ascent at dive depths 16, 50 and 100 m; Figure 6 vertical axis is buoyancy force (N), horizontal axis water depth (m). The replacement characters on question page 6 are answer-space noise, not data.',
+ '2025:2:3':'Question page 11: the replacement characters before mg are blank answer-space noise and not part of the question data.'
+};
+function create(sources,origin){
+ const absolute=path=>new URL(path,origin+'/AH/Bi-AH/').href;
+ const key=x=>[x.y,x.p,x.q].join(':');
+ const valid=r=>!!(r?.text&&r?.pdf&&r?.html&&r?.parts?.length&&r.parts.every(p=>Number.isInteger(p.page)&&p.page>0));
+ const pages=r=>[...new Set(r.parts.map(p=>p.page))];
+ const images=(r,label)=>pages(r).map(p=>label+' PDF page '+p+' image: '+absolute('readable/'+r.pdf.replace(/\.pdf$/i,'')+'/page-'+p+'.png')).join('\n');
+ const answerRow=(x,m)=>m.text?.match(new RegExp('^\\s*'+x.q+'\\.\\s+([A-D])\\s+1\\b','m'));
+ function available(x){
+  const s=sources.lookup(x),q=s?.question,m=s?.marking;
+  return !!(valid(q)&&q.parts[0].page===x.pg&&valid(m)&&Number.isInteger(x.m)&&x.m>0&&
+   (x.p===1?x.m===1&&answerRow(x,m)?.[1]===verifiedKeys[x.y]?.[x.q-1]:x.p===2&&m.principles&&
+    (x.q!==1||valid(s.supplement)&&s.supplement.pdf==='NAH_Biology_Supplementary-sheet_'+x.y+'.PDF')));
+ }
+ function pack(x){
+  if(!available(x))return null;
+  const s=sources.lookup(x),q=s.question,m=s.marking,id=key(x),optional=x.p===2&&/(?:Attempt|Answer) either A or B/i.test(q.text);
+  let context='You are a supportive Scottish Advanced Higher Biology tutor. I am revising '+x.y+' Advanced Higher Biology Section '+x.p+', Question '+x.q+' ('+x.m+(x.m===1?' mark':' marks')+').\nOriginal examination PDF: '+absolute(q.pdf)+'#page='+x.pg+'\nReadable original question: '+absolute(q.html)+'\n'+images(q,'Question')+'\n\nBEGIN EXTRACTED QUESTION TEXT\n'+q.text+'\nEND EXTRACTED QUESTION TEXT';
+  if(s.supplement){const a=s.supplement;context+='\n\nREQUIRED SUPPLEMENTARY SHEET (same year, an original question source, not answers):\nOriginal supplementary PDF: '+absolute(a.pdf)+'\nReadable supplementary HTML: '+absolute(a.html)+'\n'+images(a,'Supplement')+'\nBEGIN EXTRACTED SUPPLEMENTARY TEXT\n'+a.text+'\nEND EXTRACTED SUPPLEMENTARY TEXT\nUse the supplementary sheet together with the question; inspect relevant original figures before interpreting them.';}
+  if(visualNotes[id])context+='\n\nCHECKED ORIGINAL INPUT NOTES (selected details from original question or supplement images, not marking answers):\n'+visualNotes[id];
+  context+='\n\nThe wording is mechanically extracted; margin noise, blank answer spaces, graph traces, axis labels, tables, micrographs, genetic crosses, gene/allele notation, scientific names, fractions, superscripts and mathematical layout may be incomplete or corrupted. A supplied URL is not proof of inspection. Try the linked original PDFs, readable HTML and page images using available retrieval methods. Inspect original figures and data layout, including supplementary figures when relevant, before interpreting ambiguous visual evidence. If indispensable details remain inaccessible, identify and ask for only those details; do not guess or reconstruct from marking material. Distinguish original observations from inference. Preserve the original units, scales, gene/allele notation, labelled structures and species names. Check calculations, denominators, conversions and significant figures. Distinguish estimates, medians, quartiles, ranges, error bars and confidence intervals; do not assume an error bar type or infer significance without evidence. For experiments distinguish controlled variables, control groups and confounding variables; distinguish correlation from causation. For explanations identify named structures, causal links, stages and outcomes, not merely a related fact or benefit. Use UK English and Scottish course terminology.';
+  if(optional)context+='\nThis is an optional written-response question: choose A OR B. Ask which alternative the learner chose if unclear; explain alternatives separately if explicitly requested, never total their marks together.';
+  const type=x.p===1?' Use the original A–D options. Do not guess a letter if necessary wording, diagrams or options are unreadable.':' Address the requested subparts and command words, including any actual diagram, graph, genetic cross or calculation.';
+  const hint=context+type+'\n\nFirst ask what I have tried. Give one small strategy-first hint at a time and pause for my attempt. Do not reveal the answer, full solution or completed visual unless explicitly requested. Marking answers have deliberately been withheld.';
+  const solution=context+type+'\n\nExplain the complete requested solution independently in UK English. '+(x.p===1?'State the chosen option A–D and explain the biological reasoning, not merely the letter.':'Give a concise exam answer for each requested subpart, then clear reasoning where useful. For calculations show working and units. If asked to draw, sketch, plot, label or complete a diagram, genetic cross, micrograph or graph, actually deliver the requested visible labelled visual (PNG, SVG or equivalent rendered visual). For graphs use the requested type, labelled axes and units, consistent scale, all and only supplied points, appropriate connecting line or curve and required intervals. Do not invent an origin point. For biological diagrams and crosses preserve labels, allele notation and relationships. Inspect the rendered visual for visibility, clipping and correctness. A text description, code alone or a promised file is not a delivered visual; if you cannot produce one, identify what is missing.')+' Do not claim official marks.';
+  let marking='Official marking PDF: '+absolute(m.pdf)+'#page='+m.parts[0].page+'\nOfficial marking HTML: '+absolute(m.html)+'\n'+images(m,'Official marking');
+  if(x.p===1){
+   marking+='\n\nCHECKED OFFICIAL MULTIPLE-CHOICE KEY (one mark):\n'+x.q+'. '+answerRow(x,m)[1]+' 1\nCompare the originally selected option with this key. Award 1 for that option or 0 for a different option; unattempted is 0. If an original option cannot be read, identify it as unverified. Do not credit a later changed option.';
+  }else{
+   marking+='\n\nBEGIN EXTRACTED QUESTION-SPECIFIC OFFICIAL MARKING TEXT\n'+m.text+'\nEND EXTRACTED QUESTION-SPECIFIC OFFICIAL MARKING TEXT\n\nBEGIN GENERAL MARKING PRINCIPLES FROM THE SAME PAPER\n'+m.principles+'\nEND GENERAL MARKING PRINCIPLES';
+   marking+='\n\nThe extracted official text may lose columns, alignment, mark allocations, underlining, diagrams, fractions and acceptance or rejection notes. Inspect matching original marking images when ambiguous. Apply positive marking, official accepted alternatives, cancellations, marking-point limits and consequential error only as authorised by the actual instructions. For data interpretation distinguish the original observation, numerical comparison and inference; do not replace a required causal link with a related fact. If a published criterion appears scientifically inconsistent, distinguish the official wording and biological analysis. If a graph or drawing was required, assess the actual original rendered visual, labels, scales, points and relationships against the official guidance. Award no credit for an absent or merely described required visual; if an existing visual cannot be inspected, identify unverified marks. Never credit a later replacement. Identify unattempted subparts and examiner-judgement cases separately.';
+   if(optional)marking+='\nFor the optional essay assess the selected A OR B against its own official criteria and section caps; never add marks from both options. Ask which response is being submitted if ambiguous. The maximum for the selected option is '+x.m+'.';
+  }
+  return global.StemTutoringEngine.fromParts({marks:x.m,hint,solution,questionContext:context,marking});
+ }
+ return {available,pack};
+}
+global.StemAHBiologyTwoStage={create,visualNotes,verifiedKeys};
+})(window);
