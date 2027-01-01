@@ -48,6 +48,9 @@ const counts={},totals={},sections={},seen=new Set();let clicks=0,restores=0,dia
   assert.equal(totals[y],155);assert.equal(sections[y+':1'],30);assert.equal(sections[y+':2'],25);assert.equal(sections[y+':3'],100);
   for(const [type,file] of [['question','NAH_Economics_QP_'+y+'.PDF'],['marking','mi_NAH_Economics_mi_'+y+'.PDF']])assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(dir,file))).digest('hex'),D[y].sourceSHA256[type]);
  }
+ // These seven official continuation pages begin with the prior part and then start another part.
+ for(const [y,q,p] of [[2023,"11(a)",26],[2024,"8(b)",14],[2024,"12(c)",35],[2025,"2",5],[2025,"5",8],[2025,"8(c)(i)",13],[2025,"9(a)",16]])assert(D[y].records[q].markingPages.includes(p),y+' '+q+' continuation');
+ const optional={};for(const row of api.rows.filter(x=>x.section===3)){const k=row.year+':'+row.q.match(/^\d+/)[0];optional[k]=(optional[k]||0)+row.marks;}assert.equal(Object.keys(optional).length,20);assert(Object.values(optional).every(n=>n===25));
  const x=api.rows[0],r=source.record(x),d=D[x.year];let old=d.markingPages[r.markingPages[0]];delete d.markingPages[r.markingPages[0]];assert.equal(source.pack(x),null);d.markingPages[r.markingPages[0]]=old;
  old=d.questionPages[x.page];delete d.questionPages[x.page];assert.equal(source.pack(x),null);d.questionPages[x.page]=old;assert.equal(source.pack({...x,id:999}),null);assert.equal(source.pack({...x,marks:99}),null);
  nodes.year.value='all';nodes.topic.value='all';nodes.search.value='zzzzzz';api.render();assert.equal(nodes.cards.children.length,0);loc.hash='review-2099-0-999';assert(!api.restore());
