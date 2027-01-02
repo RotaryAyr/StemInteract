@@ -112,6 +112,9 @@
 .actions>a.button.primary,.actions-row>a.button.primary,.card-actions>a.button.primary{grid-column:1/-1;justify-self:start}
 .actions .button,.actions-row .button,.card-actions .button{margin:0}
 @media(max-width:420px){.actions,.actions-row,.card-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.actions .button,.actions-row .button,.card-actions .button{white-space:normal;padding-left:.7em;padding-right:.7em}}
+.card-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.card-actions .button{white-space:normal;height:auto;min-height:2.75em;line-height:1.4;padding:.65em .75em;display:flex;align-items:center;justify-content:center;text-align:center}
+.card-actions .check-toggle{grid-column:1/-1;justify-self:stretch}
 </style><link rel="stylesheet" href="/assets/css/explorer-header.css">
 <style id="explorer-header-fallback">/* Shared Explorer header, matching the home page. */
 html body #header.unified-explorer-header {display:flex!important; flex-direction:row!important; align-items:center!important; justify-content:space-between!important; gap:8px!important; width:100%!important; box-sizing:border-box!important; margin:0!important; padding:12px 0!important; border:0!important; border-bottom:3px solid #f56a6a!important; background:transparent!important; }
