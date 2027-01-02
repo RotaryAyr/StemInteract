@@ -66,7 +66,7 @@ function render(){
   const buttons=document.createElement('div');buttons.className='buttons';
   const panel=document.createElement('div');panel.className='ai-panel';const note=document.createElement('p'),strong=document.createElement('strong');note.append(strong);panel.append(note);
   const ta=document.createElement('textarea');ta.readOnly=true;ta.setAttribute('aria-label','Tutor prompt');panel.append(ta);
-  const copy=document.createElement('button');copy.className='btn primary copy-prompt';copy.textContent='Copy prompt';copy.onclick=async()=>{try{await navigator.clipboard.writeText(ta.value);copy.textContent='Copied'}catch{ta.select();let ok=false;try{ok=document.execCommand('copy')}catch{}copy.textContent=ok?'Copied':'Prompt selected — copy manually'}};panel.append(copy);
+  const copy=document.createElement('button');copy.className='btn primary copy-prompt';copy.textContent='Copy prompt';copy.onclick=async()=>{try{await navigator.clipboard.writeText(ta.value);copy.textContent='Copied'}catch{ta.select();let ok=false;try{ok=document.execCommand('copy')}catch{}copy.textContent=ok?'Copied':'Prompt selected — copy manually'}};ta.before(copy);
   const tutorLabel=document.createElement('p');tutorLabel.className='meta';tutorLabel.textContent='Choose a tutor after copying the prompt. Then paste the prompt to start the tutor:';panel.append(tutorLabel);
   const tutors=document.createElement('div');tutors.className='ai-services';
   for(const [name,url] of [['ChatGPT','https://chatgpt.com/'],['Gemini','https://gemini.google.com/'],['Claude','https://claude.ai/']]){const a=document.createElement('a');a.className='btn';a.href=url;a.target='_blank';a.rel='noopener';a.textContent=name;tutors.append(a)}panel.append(tutors);
