@@ -1,0 +1,47 @@
+/* Higher Question Explorers — keep tutoring buttons inside their own cards.
+   The older max-content grid could exceed a card's available width even on desktop.
+   Scope to question-card controls only; leave header, filters and tutor links alone. */
+.grid > .card,
+.question-grid > .question-card {
+  min-width: 0;
+}
+.card :is(.actions, .actions-row, .card-actions, .buttons),
+.question-card :is(.actions, .actions-row, .card-actions, .buttons) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: stretch;
+  justify-content: stretch;
+  gap: .6em;
+  min-width: 0;
+}
+:is(.card, .question-card) :is(.actions, .actions-row, .card-actions, .buttons) > :is(.button, .btn) {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  min-height: 2.8em;
+  line-height: 1.35;
+  padding: .6em .7em;
+  margin: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+:is(.card, .question-card) :is(.actions, .actions-row, .card-actions) > a.button.primary {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+/* Existing flex-style Higher Explorers put marking review third, including
+   older pages where the review button does not yet have a check-toggle class. */
+:is(.card, .question-card) :is(.actions, .actions-row, .card-actions, .buttons) > .check-toggle,
+:is(.card, .question-card) .buttons > button.btn:nth-child(3) {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+}
+:is(.card, .question-card) .buttons > p:only-child { grid-column: 1 / -1; }
+@media (max-width: 370px) {
+  .grid, .question-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
